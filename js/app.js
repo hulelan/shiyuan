@@ -117,8 +117,10 @@
       var art = res[1] || []; authorPy = res[2] || {};
       var artMap = {};
       art.forEach(function (a) { artMap[a.poem] = a; });
-      // 配了画的那几篇抽中的机会放大一倍：画是特意配的，但首页还是以诗为主
-      homePool = res[0].map(function (r) { return artMap[r[0]] ? [r[0], r[1] * 2] : r; });
+      // 配了画的那几篇抽中的机会放大一倍：画是特意配的，但首页还是以诗为主。
+      // 只在第一次算：res[0] 已经是 homePool 时再乘，每点一次「下一首」权重就翻一番，
+      // 几十次后首页只剩那五篇，上千次后权重溢出、drawHome 无限递归。
+      if (!homePool) homePool = res[0].map(function (r) { return artMap[r[0]] ? [r[0], r[1] * 2] : r; });
       if (!homePool.length) return failed(host, new Error("首页候选为空"));
       if (homeAt < 0) {
         // ?home=<id> 指定首页先放哪一篇，核对版式用；平时随机抽
