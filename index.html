@@ -11,34 +11,31 @@
   <script>/* 先于样式表定下明暗，省得闪一下白 */
     try { var th = localStorage.getItem("theme"); if (th === "dark" || th === "light") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/shell.css?b=18d0fe9">
-  <link rel="stylesheet" href="css/fonts.css?b=18d0fe9">
-  <link rel="stylesheet" href="css/style.css?b=18d0fe9">
+  <link rel="stylesheet" href="css/fonts.css?b=5dd78d7">
+  <link rel="stylesheet" href="css/style.css?b=5dd78d7">
 </head>
 <body>
-  <!-- cross-site tab strip -->
-  <div class="tabstrip" id="tabstrip">
-    <div class="tabrow tabrow-works">
-      <a class="tabstrip-tab active" href="index.html">诗渊</a>
-      <a class="tabstrip-tab" href="https://classicalchinesepainting.com/">画　匣</a>
-      <a class="tabstrip-tab" href="https://hulelan.github.io/fuyan/">赴　宴</a>
-    </div>
-  </div>
-
   <header class="site-header">
-    <div class="brand" role="button" tabindex="0">
-      <h1>诗渊</h1>
-    </div>
+    <!-- 三家站的切换就是品牌行：当前这一家朱红加粗，另两家灰字。 -->
+    <nav class="brand" aria-label="三家站">
+      <a class="here" href="#/" aria-current="page">诗渊</a>
+      <span class="slash" aria-hidden="true">/</span>
+      <a href="https://classicalchinesepainting.com/">画匣</a>
+      <span class="slash" aria-hidden="true">/</span>
+      <a href="https://hulelan.github.io/fuyan/">赴宴</a>
+    </nav>
     <nav class="tabs" id="viewTabs">
-      <button data-view="home" class="active">首页</button>
       <button data-view="explore">探索</button>
     </nav>
-    <div class="searchbox">
-      <input type="search" id="search" placeholder="搜索标题或作者…" autocomplete="off">
+    <label class="searchbox">
+      <span id="searchLabel">搜索</span>
+      <input type="search" id="search" placeholder="标题、作者或一句" autocomplete="off">
+    </label>
+    <div class="switches">
+      <!-- 只换界面语言，诗文不译。 -->
+      <button class="lang-toggle" id="langToggle" title="Read the interface in English">EN</button>
+      <button class="theme-toggle" id="themeToggle" type="button" title="夜读" aria-label="夜读"></button>
     </div>
-    <!-- 只换界面语言，诗文不译。字号压到最小，不跟导航抢位置。 -->
-    <button class="lang-toggle" id="langToggle" title="Read the interface in English">EN</button>
-    <button class="theme-toggle" id="themeToggle" type="button" title="夜读" aria-label="夜读"></button>
   </header>
 
   <main id="main">
@@ -76,8 +73,8 @@
     }
   })();
   </script>
-  <script src="js/i18n.js?b=18d0fe9"></script>
-  <script src="js/store.js?b=18d0fe9"></script>
-  <script src="js/app.js?b=18d0fe9"></script>
+  <script src="js/i18n.js?b=5dd78d7"></script>
+  <script src="js/store.js?b=5dd78d7"></script>
+  <script src="js/app.js?b=5dd78d7"></script>
 </body>
 </html>

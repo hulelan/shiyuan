@@ -51,7 +51,7 @@ window.T = (function () {
     "自右向左展卷；点一列读全篇": "Unrolls right to left; click a column to read it whole",
     "共 {n} 篇配了画": "{n} works have a painting",
     "还没有配过画的作品。": "No work has a painting yet.",
-    "搜索标题或作者…": "Search titles or poets…",
+    "搜索": "Search", "标题、作者或一句": "Title, poet, or a line",
     "文本仅供学习研究之用": "Texts provided for study and research",
 
     /* ---- 通用 ---- */
@@ -69,7 +69,7 @@ window.T = (function () {
     /* ---- 首页 ---- */
     "释　文": "Read",
     "上一篇": "Back", "夜读": "Dark mode", "日间": "Light mode",
-    "换一篇": "Another",
+    "换一篇": "Another", "下一首": "Next", "打开注、译、赏": "Open notes, translation and commentary",
 
     /* ---- 作者 ---- */
     "一人一生的笔墨，聚在一处看，才见得出脾气。按朝代筛选，或直接搜名字。":

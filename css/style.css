@@ -7,7 +7,7 @@
 :root {
   --ink:      #1f1c16;
   --ink-soft: #625c52;
-  --paper:    #faf6ec;   /* 页面底色 */
+  --paper:    #f5f1e6;   /* 页面底色 */
   --paper-2:  #f3ecd9;   /* 页眉渐变的深端 */
   --paper-hi: #fdfbf6;   /* 卡片/浮层的浅面 */
   --paper-lo: #f5efe0;   /* 卡片/浮层的深面 */
@@ -16,6 +16,14 @@
   --jade:     #5d7a5d;   /* 青碧 —— 次色：标签、地点、篇数 */
   --gold:     #c4a35a;   /* 赭金 —— 三级信息：年代、拼音、注脚 */
   --line:     #e6dbbf;   /* 细线 */
+
+  /* 页眉与首页那几个色，按设计稿定：手卷的朱丝栏。 */
+  --vermilion:  #9c2c1c;   /* 品牌字、朱框、下一首的底线 */
+  --rule:       #c98a7d;   /* 栏线 */
+  --frame-fill: #fbf8f0;   /* 框内 */
+  --grey:       #7d7464;   /* 另两家站名 */
+  --grey-deep:  #5a5245;   /* 落款、搜索标签、页脚 */
+  --hair:       #c9bfa8;   /* 页脚上那条线 */
 
   --on-accent: #fff;                    /* 压在朱砂/青碧实色上的字 */
   --seal-ink:  #fdf6e8;                 /* 印章里的字，比纯白暖一点 */
@@ -95,6 +103,12 @@
     --shadow-deep: rgba(0, 0, 0, 0.6);
     --map-bg:    #22201a;
     --chrome-hi: #0f0e0a; --chrome-lo: #0a0907;
+    --vermilion:  #d4553c;
+    --rule:       #6b3b33;
+    --frame-fill: #1e1b14;
+    --grey:       #948b7c;
+    --grey-deep:  #a89f8b;
+    --hair:       #3a3426;
     --toggle-carve: transparent;
     --toggle-shift: none;
     color-scheme: dark;
@@ -120,14 +134,15 @@
     --shadow-deep: rgba(0, 0, 0, 0.6);
     --map-bg:    #22201a;
     --chrome-hi: #0f0e0a; --chrome-lo: #0a0907;
+    --vermilion:  #d4553c;
+    --rule:       #6b3b33;
+    --frame-fill: #1e1b14;
+    --grey:       #948b7c;
+    --grey-deep:  #a89f8b;
+    --hair:       #3a3426;
     --toggle-carve: transparent;
     --toggle-shift: none;
     color-scheme: dark;
-}
-/* 页眉上方那条站点标签：亮时选中的标签是纸色底、深字；暗时纸也是深的，字改用墨色。 */
-:root[data-theme="dark"] .tabrow-works .tabstrip-tab.active { color: var(--ink); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tabrow-works .tabstrip-tab.active { color: var(--ink); }
 }
 /* 地图瓦片是亮的，夜里反色再转回色相，水还是水色。配图不动，画就是画。 */
 :root[data-theme="dark"] .leaflet-tile,
@@ -214,7 +229,7 @@
    就是字在跳。行高给死，两种语言同一个数；西文该松的那点，只加在成段的
    译文与说明上 —— 那里本来就是纯西文，跳也跳不到别处去。 */
 body { line-height: 1.5; }
-.brand h1 { line-height: 1.25; }
+.brand { line-height: 1.25; }
 :root[lang="en"] .pd-sec-body,
 :root[lang="en"] .view-intro,
 :root[lang="en"] .caveat,
@@ -241,61 +256,36 @@ body {
 }
 
 /* ---------- Header ---------- */
+/* 一行：左边三家站名，右边探索、搜索、EN、明暗。平底，一条墨线。 */
 .site-header {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 9px 22px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 97%, transparent), color-mix(in srgb, var(--paper-2) 94%, transparent));
-  border-bottom: 2px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 500;
-  backdrop-filter: blur(6px);
-  flex-wrap: wrap;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px 32px;
+  max-width: 1200px; margin: 0 auto; padding: 20px max(5%, 16px);
+  border-bottom: 1px solid var(--ink);
 }
-.brand { display: flex; align-items: baseline; gap: 9px; }
-.brand h1 {
-  margin: 0;
-  font-size: 20px;
-  letter-spacing: 5px;
-  color: var(--cinnabar);
-  font-weight: 700;
-  text-shadow: 0 1px 0 var(--sheen);
-}
+.brand { display: flex; align-items: baseline; gap: 12px; font-size: 30px; letter-spacing: .2em; margin-right: auto; }
+.brand a { color: var(--grey); text-decoration: none; transition: color .16s; }
+.brand a.here { color: var(--vermilion); font-weight: 600; }
+.brand a:hover { color: var(--vermilion); }
+.brand .slash { color: var(--grey); letter-spacing: 0; }
 
-.tabs { display: flex; gap: 2px; margin-left: auto; }
+.tabs { display: flex; gap: 20px; }
 .tabs button {
-  font-family: var(--serif);
-  font-size: 13px;
-  letter-spacing: var(--track-nav);
-  padding: 5px 11px;
-  border: none;
-  border-bottom: 1px solid transparent;
-  background: transparent;
-  color: var(--ink-soft);
-  cursor: pointer;
-  border-radius: 0;
-  transition: all .18s;
-  position: relative;
+  font-family: var(--ui); font-size: 17px; letter-spacing: var(--track-nav);
+  padding: 12px 0; background: none; border: none; border-bottom: 1px solid transparent;
+  color: var(--ink); cursor: pointer; border-radius: 0; transition: border-color .16s, color .16s;
 }
-.tabs button:hover { color: var(--ink); background: color-mix(in srgb, var(--cinnabar) 6%, transparent); }
-.tabs button.active { color: var(--ink); background: transparent; border-bottom-color: var(--cinnabar); }
+.tabs button:hover { color: var(--vermilion); }
+.tabs button.active { border-bottom-color: var(--vermilion); }
 
-.searchbox { width: 100%; max-width: 250px; margin-left: auto; }
+.searchbox { display: flex; align-items: center; gap: 8px; }
+.searchbox span { font-family: var(--ui); font-size: 15px; color: var(--grey-deep); }
 .searchbox input {
-  width: 100%;
-  padding: 6px 13px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: var(--sheen);
-  font-family: var(--serif);
-  font-size: 13px;
-  color: var(--ink);
-  outline: none;
-  transition: border .18s;
+  font-family: var(--ui); font-size: 15px; width: 220px; height: 44px; box-sizing: border-box;
+  padding: 0 12px; background: var(--paper-hi); border: 1px solid var(--ink); border-radius: 0;
+  color: var(--ink); outline: none; transition: border-color .18s;
 }
-.searchbox input:focus { border-color: var(--ink-soft); }
+.searchbox input:focus { border-color: var(--vermilion); }
+.switches { display: flex; gap: 10px; }
 
 /* ---------- Views ---------- */
 main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
@@ -427,8 +417,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
    界面用 --ui（拉丁在前），正文用 --serif-poem（汉字在前）。
    这两副的分工，是这个站看着对不对的根子。 */
 .pd-poem, .pd-head h2, .poem-card .zh,
-.daily-text, .scroll-col, .card h3,
-.au-name, .author-name, .brand h1, .nr-t, .wr-line, .cloud-char {
+.scroll-col, .card h3,
+.au-name, .author-name, .brand, .nr-t, .wr-line, .cloud-char {
   font-family: var(--serif-poem);
 }
 .pd-poem { text-align: center; padding: 22px 0 6px; }
@@ -486,9 +476,16 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 .notes-list .term { color: var(--cinnabar); font-weight: 700; margin-right: 6px; }
 
 @media (max-width: 640px) {
-  .site-header { gap: 10px; padding: 8px 14px; }
-  .brand h1 { font-size: 18px; letter-spacing: 4px; }
-  .tabs button { padding: 4px 8px; font-size: 12px; letter-spacing: var(--track-label); }
+  /* 两行：站名与 EN、明暗一行；探索与搜索一行 */
+  .site-header { gap: 8px 14px; padding: 14px 16px; }
+  .brand { font-size: 22px; letter-spacing: .12em; gap: 8px; order: 1; }
+  .switches { order: 2; margin-left: auto; }
+  .tabs { order: 3; }
+  .tabs button { padding: 8px 0; font-size: 15px; }
+  .searchbox { flex: 1; order: 4; }
+  .searchbox input { flex: 1; width: auto; min-width: 0; height: 40px; }
+  .lang-toggle { min-height: 40px; padding: 8px 12px; }
+  .theme-toggle { width: 40px; height: 40px; }
   .poem-detail { padding: 24px 18px 28px; }
   .pd-line .zh { font-size: 17px; letter-spacing: 2px; }
   .timeline::before { left: 84px; }
@@ -497,67 +494,61 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 }
 
 .site-footer {
-  text-align: center; padding: 16px; color: var(--gold);
-  font-size: 11px; letter-spacing: var(--track-label); border-top: 1px solid var(--line);
+  max-width: 1200px; margin: 0 auto; padding: 16px max(5%, 16px) 40px;
+  color: var(--grey-deep); font-size: 14px; border-top: 1px solid var(--hair);
+}
 }
 
-/* ============ 首页 Home — 观看方式 ============ */
-#view-home {
-  max-width: 760px;
-  margin: 0 auto;
-  /* 极淡宣纸噪点 */
-  background:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
-    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--gold) 5%, transparent), transparent 40%),
-    radial-gradient(circle at 82% 78%, color-mix(in srgb, var(--jade) 4%, transparent), transparent 42%);
-  background-color: var(--paper);
-  background-attachment: fixed;
-}
-/* ---- 单篇 / 手卷式 ---- */
+/* ============ 首页 Home ============ */
+/* 一首诗就是整页：竖排，朱丝栏，外一道朱框，整框是进详情的链接。
+   设计稿只画了四行绝句，其余版式由 .frame 上的类定：
+   .v4 / .v8 竖排（四行以内 / 八行以内），.h 横排，.h.prose 散体左齐。
+   窄屏上 .v8 退成横排，四行以内仍竖排但字缩小，四列加落款正好站进 390。 */
+#view-home { max-width: 1200px; margin: 0 auto; }
 .daily {
-  min-height: calc(100vh - 250px);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 40px 20px 60px;
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
+  padding: 20px 0 40px; text-align: center;
 }
-/* 诗在中间一个框里，左右各一条竖长的框：右边换下一篇，左边回上一篇。
-   平时三个框都是透明的；鼠标一到这一片，框线全都现出来，指到哪一条，
-   那一条的 ‹ › 才亮。没有阴影，没有凸起。 */
-.daily-stage { display: flex; align-items: stretch; justify-content: center; gap: 14px; max-width: 100%; }
-.daily-main {
-  cursor: pointer; padding: 28px 32px 24px; border: 1px solid transparent;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  transition: border-color .2s; min-width: 0;
+.frame {
+  display: block; box-sizing: border-box; max-width: 100%;
+  border: 2px solid var(--vermilion); background: var(--frame-fill);
+  color: var(--ink); text-decoration: none; font-family: var(--serif-poem);
+  transition: box-shadow .2s;
 }
-.daily-side {
-  flex: 0 0 44px; background: none; border: 1px solid transparent; cursor: pointer;
-  color: var(--ink-soft); font-family: var(--serif-en); font-size: 26px; padding: 0;
-  display: flex; align-items: center; justify-content: center;
-  transition: border-color .2s, color .2s;
+.frame:hover, .frame:focus-visible { box-shadow: 0 0 0 1px var(--vermilion); outline: none; }
+.frame p { margin: 0; box-sizing: border-box; letter-spacing: .12em; }
+.frame .attr { font-size: 18px; color: var(--grey-deep); letter-spacing: .3em; }
+/* 竖排：右起一列一行，栏宽 92，落款一列 56。高度跟最长那一行走：
+   每字 1em 加 .12em 字距，再留半字的余，上下各 28 的内距。 */
+.frame.v4, .frame.v8 {
+  writing-mode: vertical-rl; text-orientation: upright; font-size: 52px;
+  height: calc(56px + (var(--n) + .4) * 1.12em);
 }
-.daily-side span { opacity: 0; transition: opacity .2s; }
-.daily-side.none { visibility: hidden; }
-.daily-stage:hover .daily-main, .daily-stage:hover .daily-side { border-color: var(--line); }
-.daily-main:hover { border-color: var(--cinnabar-soft); }
-.daily-side:hover { border-color: var(--cinnabar-soft); color: var(--cinnabar); }
-.daily-side:hover span { opacity: 1; }
-.daily-text { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
-.daily-text p {
-  margin: 0; font-size: 21px; letter-spacing: 5px; line-height: 2.5;
-  color: var(--ink); transition: color .25s;
-}
-/* 散文/长句：左对齐、正常字距、可折行 */
-.daily-text.prose { text-align: left; max-width: 620px; }
-.daily-text.prose p { font-size: 16px; letter-spacing: 1.5px; line-height: 2.2; margin-bottom: 12px; }
-/* 短篇竖排：手卷式 */
-.daily-text.vertical {
-  writing-mode: vertical-rl; text-orientation: upright;
-  max-height: 58vh; margin: 0 auto;
-}
-.daily-text.vertical p {
-  font-size: 22px; letter-spacing: 6px; line-height: 2.2; margin: 0;
-}
+.frame.v4 p, .frame.v8 p { width: 92px; padding: 28px 0; line-height: 92px; text-align: start; }
+.frame.v4 p:not(:last-child), .frame.v8 p:not(:last-child) { border-left: 1px solid var(--rule); }
+/* 落款一列：EN 界面下作者名是拼音，拉丁字母转着排，汉字仍直立 */
+.frame.v4 .attr, .frame.v8 .attr { width: 56px; line-height: 56px; text-align: end; text-orientation: mixed; }
+/* 横排：一行一栏，栏线改横 */
+.frame.h { font-size: 28px; padding: 20px 36px 24px; width: min(100%, 760px); }
+.frame.h p { line-height: 2.1; padding: 6px 0; word-break: keep-all; overflow-wrap: anywhere; }
+.frame.h p:not(:last-child) { border-bottom: 1px solid var(--rule); }
+.frame.h .attr { padding-top: 18px; line-height: 1.8; }
+.frame.h.prose { text-align: left; font-size: 19px; }
+.frame.h.prose p { line-height: 2.1; letter-spacing: .06em; padding: 10px 0; }
+.frame.h.prose .attr { text-align: right; }
 
-.daily-attr { margin-top: 30px; color: var(--gold); font-size: 12px; letter-spacing: 3px; }
+.daily-next {
+  font-family: var(--ui); font-size: 17px; letter-spacing: var(--track-nav);
+  background: none; border: none; border-bottom: 1px solid var(--vermilion); border-radius: 0;
+  color: var(--ink); padding: 12px 0; cursor: pointer; transition: color .16s;
+}
+.daily-next:hover { color: var(--vermilion); }
+
+@media (max-width: 900px) {
+  .frame.v8 { font-size: 36px; height: calc(40px + (var(--n) + .4) * 1.12em); }
+  .frame.v8 p { width: 64px; padding: 20px 0; line-height: 64px; }
+  .frame.v8 .attr { width: 40px; line-height: 40px; font-size: 14px; }
+}
 .quiet {
   font-family: var(--serif); background: none; border: none; cursor: pointer;
   font-size: 12px; letter-spacing: var(--track-title); color: var(--ink-soft);
@@ -615,20 +606,20 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 .wr-meta { font-size: 11px; color: var(--ink-soft); letter-spacing: var(--track-label); margin-top: 3px; }
 .wr-meta span { color: var(--jade); margin-left: 6px; }
 
-.brand { cursor: pointer; }
-
 @media (max-width: 640px) {
-  .daily { min-height: calc(100vh - 200px); padding: 24px 8px 40px; }
-  /* 手机上两条侧栏、框内留白、字距一起收窄，诗行才有地方站：
-     原来正文只剩 136 像素，六个字就得折行。 */
-  .daily-stage { gap: 6px; }
-  .daily-side { flex-basis: 26px; font-size: 20px; }
-  .daily-main { padding: 18px 10px 16px; }
-  .daily-text p { font-size: 17px; letter-spacing: 2px; line-height: 2.2; }
-  .daily-text.prose p { font-size: 15px; letter-spacing: 1px; }
-  /* 窄屏竖排会把诗挤成很高一条，改回横排 */
-  .daily-text.vertical { writing-mode: horizontal-tb; max-height: none; }
-  .daily-text.vertical p { font-size: 17px; letter-spacing: 2px; line-height: 2.2; }
+  .daily { padding: 16px 0 32px; gap: 22px; }
+  /* 四行以内仍竖排，字缩到 36：四列 64 加落款 40 加框线，共 300，站进 390 */
+  .frame.v4 { font-size: 36px; height: calc(40px + (var(--n) + .4) * 1.12em); }
+  .frame.v4 p { width: 64px; padding: 20px 0; line-height: 64px; }
+  .frame.v4 .attr { width: 40px; line-height: 40px; font-size: 14px; }
+  /* 五到八行竖排塞不进，改横排 */
+  .frame.v8 { writing-mode: horizontal-tb; height: auto; font-size: 22px; padding: 14px 16px 18px; width: 100%; }
+  .frame.v8 p { width: auto; line-height: 2.1; padding: 4px 0; border-left: none; text-align: center; }
+  .frame.v8 p:not(:last-child) { border-left: none; border-bottom: 1px solid var(--rule); }
+  .frame.v8 .attr { width: auto; line-height: 1.8; padding-top: 14px; font-size: 14px; text-align: center; }
+  .frame.h { font-size: 20px; padding: 14px 16px 18px; }
+  .frame.h .attr { font-size: 14px; }
+  .frame.h.prose { font-size: 16px; }
   .type-group-label { min-width: 100%; text-align: left; }
 
 }
@@ -701,75 +692,41 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 .pd-year { margin-top: 4px; }
 .en-by { font-style: normal; font-size: 12px; color: var(--gold); margin-top: 8px; }
 
-/* ============ 首页配画版式 ============ */
-/* 画在左、诗在右，中间一道细线 —— 参考画配诗的招贴。
-   没配画时首页仍是纯文字的 .daily，两种版式互不影响。 */
-.daily.paired {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
-  gap: 0; align-items: stretch; text-align: initial;
-  min-height: calc(100vh - 230px); padding: 26px 0 48px;
-}
+/* ============ 配画 ============ */
+/* 首页上画在诗框下面，详情页（.pd-art）也用这一段。 */
 .daily-art {
-  margin: 0; display: flex; flex-direction: column; justify-content: center;
-  padding-right: 34px; min-width: 0;
+  margin: 0; width: min(100%, 760px);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
 .daily-art img {
-  width: 100%; height: auto; display: block; max-height: 74vh; object-fit: contain;
-  object-position: center;
+  max-width: 100%; width: auto; height: auto; max-height: 56vh; object-fit: contain;
+  display: block; border: 1px solid var(--hair);
 }
 .daily-art figcaption {
-  margin-top: 12px; font-size: 10.5px; letter-spacing: var(--track-label); color: var(--gold);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline;
+  font-size: 13px; color: var(--grey-deep); letter-spacing: var(--track-label);
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
 }
-.daily-art figcaption span { color: var(--ink-soft); opacity: .75; }
-.daily-art figcaption a { color: var(--ink-soft); opacity: .75; text-decoration: none; border-bottom: 1px dotted var(--line); }
-.daily-art figcaption a:hover { color: var(--cinnabar); }
-
-.daily-words {
-  border-left: 1px solid var(--line); padding-left: 34px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; min-width: 0;
+.daily-art figcaption a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--hair); }
+.daily-art figcaption a:hover { color: var(--vermilion); }
 }
 
-/* 竖排：右起成列，是这类招贴最认得出的样子。只用在短篇上。 */
-.daily-text.vertical {
-  writing-mode: vertical-rl; text-orientation: upright;
-  max-height: 60vh; margin: 0 auto;
-}
-.daily-text.vertical p {
-  font-size: 19px; letter-spacing: 5px; line-height: 2.1; margin: 0;
-}
-.daily.paired .daily-attr { letter-spacing: 2px; }
-
-@media (max-width: 860px) {
-  .daily.paired { grid-template-columns: 1fr; min-height: 0; padding: 16px 0 40px; }
-  .daily-art { padding-right: 0; }
-  .daily-art img { max-height: 46vh; }
-  .daily-words { border-left: none; border-top: 1px solid var(--line); padding: 26px 0 0; margin-top: 22px; }
-  /* 窄屏竖排会把诗挤成很高一条，改回横排 */
-  .daily-text.vertical { writing-mode: horizontal-tb; max-height: none; }
-  .daily-text.vertical p { font-size: 17px; letter-spacing: 3px; line-height: 2.3; }
-}
-
-/* ============ 中 / EN ============ */
-/* 存在感要小：需要的人找得到，不需要的人看不见。 */
+/* ============ 中 / EN、明暗 ============ */
 .lang-toggle {
-  font-family: var(--serif-en); font-size: 11px; letter-spacing: var(--track-label);
-  background: none; border: 1px solid var(--line); border-radius: 2px;
-  color: var(--gold); padding: 2px 9px; cursor: pointer; margin-left: 10px;
+  font-family: var(--ui); font-size: 15px; background: none; border: 1px solid var(--ink); border-radius: 0;
+  color: var(--ink); padding: 10px 14px; min-height: 44px; cursor: pointer;
   transition: color .16s, border-color .16s;
 }
-.lang-toggle:hover { color: var(--cinnabar); border-color: var(--cinnabar-soft); }
+.lang-toggle:hover { color: var(--vermilion); border-color: var(--vermilion); }
+/* 明暗开关是两个圆（见 --toggle-carve），装在同样大小的方框里 */
 .theme-toggle {
-  position: relative; margin-left: 6px; width: 24px; height: 24px; padding: 0;
-  border: none; background: none; color: var(--gold); cursor: pointer;
-  transition: color .16s, opacity .16s;
+  position: relative; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink); cursor: pointer;
+  transition: color .16s, border-color .16s;
 }
-.theme-toggle:hover { color: var(--cinnabar); border: none; }
+.theme-toggle:hover { color: var(--vermilion); border-color: var(--vermilion); }
 .theme-toggle::before, .theme-toggle::after {
   content: ""; position: absolute; top: 50%; left: 50%;
-  width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%;
+  width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%;
 }
 .theme-toggle::before { background: currentColor; }
 .theme-toggle::after { background: var(--toggle-carve); transform: var(--toggle-shift); }

@@ -1,46 +1,30 @@
-# Home (一日一篇)
+# Home (一首诗就是整页)
 
-The landing view is a single curated poem, not a grid. `viewHome()` loads `data/site/curated.json` (12 works) plus `assets/art/index.json`, picks `pool[(floor(Date.now()/86400000) + homeOffset) % 12]`, and paints `#view-home`. Brand and bootStat live in the header and must match the live manifest after `Store.boot()`. Opening 释文 is a user path onto the same overlay as poem-detail; the poem on screen that day must exist in curated.json — never invent one.
+The landing view is one poem in a vermilion frame, nothing else. `viewHome()` loads `data/site/home.json` (weighted pool; art-paired poems count double) plus `assets/art/index.json`, draws one id into `homeHist`, and paints `#view-home`. `?home=<id>` in the query string seeds the first poem (layout checks only). Opening the detail is the same overlay as poem-detail; the poem on screen must exist in the live data — never invent one.
 
 ## Sub-features
 
-- `home-brand` — `.brand` `h1` is `诗渊`; click goes to `#/`.
-- `home-bootstat` — `#bootStat` becomes `收录 {n} 篇` with `n` from `GET /data/site/manifest.json` `.total`.
-- `home-daily` — `#dailyText` shows the day-indexed curated poem; `#dailyNext` (`换一篇`) increments `homeOffset` and re-renders.
-- `home-open` — `#dailyOpen` (`释　文`) or click `#dailyText` → `#/poem/<id>` overlay for that curated work.
-- `home-art` — if `assets/art/index.json` has a `poem` matching today's id, home uses `.daily.paired`; otherwise `.daily` plus optional「推荐一幅画」.
+- `home-brand` — `.brand` is the three-site switch `诗渊 / 画匣 / 赴宴`; `a.here` (诗渊) links `#/`, the other two link out.
+- `home-frame` — `a.frame#dailyMain` is the poem, `href="#/poem/<id>"`. Class decides the setting: `v4` / `v8` vertical (`writing-mode: vertical-rl`, one 句 per `<p>`, couplets split on ，。；？！), `h` horizontal (one data line per `<p>`), `h prose` for 文/赋. Vertical when ≤ 8 句 of ≤ 8 chars. `style="--n:<k>"` sizes the frame height. Last `<p class="attr">` is `朝代　作者　篇名`.
+- `home-art` — if `assets/art/index.json` has a `poem` matching the id, `figure.daily-art` follows the frame; otherwise absent. Not a failure.
+- `home-next` — `#dailyNext` (`下一首 ›`) draws another id and re-renders. There is no previous button; `homeHist` is still kept.
+- Header — `#viewTabs` has only 探索; `#search` placeholder `标题、作者或一句`; `#langToggle`, `#themeToggle` (44 px bordered squares).
 
 ## How to get to it (user POV)
 
-Open the recorded origin in a browser (`http://127.0.0.1:$PORT/`). After boot, the tabstrip shows 诗渊 active, the header says 诗渊, `#bootStat` reads 收录 … 篇, and the main column is one poem with 释　文 / 换一篇. That *is* home (`#/` or empty hash). Do not open `admin.html`. Do not click 千里江山图.
+Open the recorded origin (`http://127.0.0.1:$PORT/`). The header reads 诗渊 / 画匣 / 赴宴 and the page is one framed poem with 下一首 › under it. That *is* home (`#/` or empty hash). Do not open `admin.html`.
 
-## Driving it with drive-shiyuan
+## Checks
 
-Preconditions:
-
-- `control-shiyuan launch` then `doctor` exit 0 for this `RUN_ID`.
-- Origin is the recorded loopback http server (not `file://`).
-- Evidence dir will be `.cursor/skills/verify-shiyuan/evidence/$RUN_ID/`.
-
-- **User:** load the site and wait until the header count appears.
-  **Command:** `.cursor/skills/verify-shiyuan/bin/drive-shiyuan "$RUN_ID" home` (internally `page.goto(origin + "/#/")` then wait until `#bootStat` matches `/收录\s*\d+\s*篇/`).
-  **Result:** `#view-home` is not `.hidden`; `#dailyText` has at least one `<p>`; `#dailyOpen` text is `释　文`; `#dailyNext` text is `换一篇`; `#bootStat` equals `收录 {manifest.total} 篇`.
-
-- **User:** click 释　文 on today's poem.
-  **Command:** same harness clicks `#dailyOpen` (equivalent user click on `#dailyOpen` or `#dailyText`).
-  **Result:** location becomes `#/poem/<id>`; `#overlay` loses `.hidden`; `#pdPoem .zh` first line plus `.pd-head h2` match some record in live `curated.json` (id recorded in `home-dump.json`). Screenshot `overlay-home-open.png`.
-
-- **User:** click the brand to go home.
-  **Command:** Playwright `page.locator(".brand").click()` after overlay close, or `page.goto(origin + "/#/")`.
-  **Result:** hash `#/` or `#`; `#view-home` visible.
-
-- **User (manual equivalent, MCP/CDP):** `browser_navigate` to `$ORIGIN/#/` → snapshot `#dailyText` `#dailyOpen` `#bootStat` → click `#dailyOpen` → snapshot `#pdPoem`.
+- `#view-home` not `.hidden`; `a.frame` present with ≥ 2 `<p>`; last `<p>` has class `attr`.
+- Click `a.frame` → hash `#/poem/<id>`, `#overlay` loses `.hidden`, `.pd-head h2` equals the title in `.attr`.
+- `#dailyNext` click → `a.frame` href changes.
+- 390 px: `document.documentElement.scrollWidth === 390`; `.frame.v4` width ≤ 310; `.frame.v8` renders horizontal (computed `writing-mode` `horizontal-tb`).
+- Dark mode: toggle `#themeToggle` → `data-theme="dark"`, frame border stays visible (`--vermilion` dark value).
 
 ## Gotchas
 
-- Today's poem **rotates**. Do not assert a fixed title on `#dailyText`. Assert membership in curated.json.
-- `file://` never fills bootStat with a count; you get `.loadfail` / 数据没能载入 instead.
-- `#langToggle` changes bootStat to `{n} works` but not the poem text.
-- Overlay does not `show("home")` away; closing `#closeDetail` restores the underlying hash (`/` if you opened from home).
-- Do not treat `homeOffset` as something you set from the console for proof; use `#dailyNext` if you need another curated piece.
-- Art pairing is optional; absence of a painting is not a failure.
+- The poem rotates. Assert structure, not a title, unless you seeded `?home=<id>`.
+- `file://` never fills the data; use the loopback server.
+- `#langToggle` re-renders home; grab `#dailyMain` again after toggling.
+- Single-character search finds almost nothing: the BM25 index holds bigrams only (plus one-character titles). This is by design of `tools/build_relevance.py`.

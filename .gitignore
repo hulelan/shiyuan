@@ -29,3 +29,4 @@ assets/art/details/*/photos/*
 !assets/art/details/*/photos/.gitkeep
 assets/art/details/_inbox/*
 !assets/art/details/_inbox/.gitkeep
+_phone.html

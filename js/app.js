@@ -120,54 +120,50 @@
       // 配了画的那几篇抽中的机会放大一倍：画是特意配的，但首页还是以诗为主
       homePool = res[0].map(function (r) { return artMap[r[0]] ? [r[0], r[1] * 2] : r; });
       if (!homePool.length) return failed(host, new Error("首页候选为空"));
-      if (homeAt < 0) { homeHist.push(drawHome(homePool)); homeAt = 0; }
+      if (homeAt < 0) {
+        // ?home=<id> 指定首页先放哪一篇，核对版式用；平时随机抽
+        var pick = /[?&]home=([0-9a-f]+)/.exec(location.search);
+        homeHist.push(pick ? pick[1] : drawHome(homePool)); homeAt = 0;
+      }
       return Store.poemById(homeHist[homeAt]).then(function (p) {
         if (!ok()) return;
         if (!p) return failed(host, new Error("找不到 " + homeHist[homeAt]));
         var pic = artMap[p.id];
         var lines = poemLines(p);
         var prose = isProse(p);
-        var chars = (p.text || "").replace(/\s/g, "").length;
-        // 竖排只用在短篇上：长调竖排会溢出，横排反而稳当
-        var vertical = !prose && chars <= 60;
-
-        var verse = '<div class="daily-text' + (prose ? " prose" : "") +
-          (vertical ? " vertical" : "") + '" id="dailyText">' +
+        /* 库里一行是一联（「北斗七星高，哥舒夜带刀。」），竖排要一句一列，
+           所以先按逗号句号拆成句。竖排只给绝句律诗那样的短篇：八句以内、
+           每句八字以内（七言加标点）。词和长诗按原行横排在同一个朱框里。
+           窄屏上五到八句也横排（见 .frame.v8 的媒体查询）。
+           --n 是最长一句的字数，竖排时框的高度由它算出来。 */
+        var segs = [];
+        lines.forEach(function (l) { (l.match(/[^，。；？！]+[，。；？！]*/g) || []).forEach(function (s) { segs.push(s); }); });
+        var longest = segs.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+        var vertical = !prose && segs.length <= 8 && longest <= 8;
+        if (vertical) lines = segs;
+        else longest = lines.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+        var cls = "frame " + (prose ? "h prose" : vertical ? (segs.length <= 4 ? "v4" : "v8") : "h");
+        var attrText = T.dyn(p.dynasty) + "　" + authorName(p.author) + "　" + p.title;
+        var attr = esc(attrText);
+        /* 落款那一列字小（18 对 52，字距 .3em 对 .12em），一个落款字约占 0.45 个诗字的高；
+           篇名长的（「十一月四日风雨大作二首 其一」）得让框跟着长，不然落款折成两列。 */
+        var n = Math.max(longest, Math.ceil(attrText.length * 0.45));
+        var frame = '<a class="' + cls + '" id="dailyMain" href="#/poem/' + encodeURIComponent(p.id) +
+          '" style="--n:' + n + '" aria-label="' + esc(p.title) + '：' + T("打开注、译、赏") + '">' +
           lines.map(function (l) {
-            // 窄屏上长句得折，折在逗号句号后面，别折在词中间（配合 .daily-text 的 keep-all）
+            // 横排时长句得折，折在逗号句号后面，别折在词中间（配合 keep-all）
             return '<p>' + esc(l).replace(/([，。、；：？！])/g, "$1<wbr>") + '</p>';
-          }).join("") + '</div>';
-        var attr = '<div class="daily-attr">' +
-          '<span class="attr-dyn">' + esc(T.dyn(p.dynasty)) + '</span>　' + esc(authorName(p.author)) +
-          '　《' + esc(p.title) + '》</div>';
-        var stage = '<div class="daily-stage">' +
-          '<button class="daily-side prev' + (homeAt > 0 ? "" : " none") + '" id="dailyPrev" aria-label="' +
-            T("上一篇") + '" title="' + T("上一篇") + '"><span>‹</span></button>' +
-          '<div class="daily-main" id="dailyMain" role="link" tabindex="0" title="' + T("释　文") + '">' +
-            verse + attr + '</div>' +
-          '<button class="daily-side next" id="dailyNext" aria-label="' + T("换一篇") + '" title="' +
-            T("换一篇") + '"><span>›</span></button>' +
-          '</div>';
+          }).join("") +
+          '<p class="attr">' + attr + '</p></a>';
 
         host.className = "view";
-        if (pic) {
-          host.innerHTML = '<div class="daily paired">' + artFigure(pic) +
-            '<div class="daily-words">' + stage + '</div></div>';
-        } else {
-          host.innerHTML = '<div class="daily">' + stage + '</div>';
-        }
+        host.innerHTML = '<div class="daily">' + frame + (pic ? artFigure(pic) : "") +
+          '<button class="daily-next" id="dailyNext">' + T("下一首") + ' ›</button></div>';
 
-        function open() { go("/poem/" + p.id); }
-        var main = $("#dailyMain");
-        main.addEventListener("click", open);
-        main.addEventListener("keydown", function (e) { if (e.key === "Enter") open(); });
         $("#dailyNext").addEventListener("click", function () {
           homeHist = homeHist.slice(0, homeAt + 1);
           homeHist.push(drawHome(homePool)); homeAt++;
           viewHome();
-        });
-        $("#dailyPrev").addEventListener("click", function () {
-          if (homeAt > 0) { homeAt--; viewHome(); }
         });
       });
     })["catch"](function (e) { if (ok()) failed(host, e); });
@@ -1014,7 +1010,7 @@
     }
   }
 
-  var TAB_LABEL = { home: "首页", explore: "探索" };
+  var TAB_LABEL = { explore: "探索" };
 
   // ---------- 中 / EN ----------
   /* 只换界面。诗文、作者名、体裁名、主题词都不动 —— 那些是内容。
@@ -1025,7 +1021,9 @@
       if (TAB_LABEL[k]) b.textContent = T(TAB_LABEL[k]);
     });
     var box = $("#search");
-    if (box) box.setAttribute("placeholder", T("搜索标题或作者…"));
+    if (box) box.setAttribute("placeholder", T("标题、作者或一句"));
+    var sl = $("#searchLabel");
+    if (sl) sl.textContent = T("搜索");
     var foot = $(".site-footer");
     if (foot) foot.textContent = T("文本仅供学习研究之用");
     var lt = $("#langToggle");
@@ -1052,8 +1050,6 @@
       paintTheme();
       route();
     });
-    var brand = $(".brand");
-    if (brand) brand.addEventListener("click", function () { go("/"); });
 
     // 明暗：没选过就跟系统；点一下就定下来，压过系统，再点换回去
     var tt = $("#themeToggle");
