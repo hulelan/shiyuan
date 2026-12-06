@@ -319,130 +319,70 @@
     exBuilt = true;
   }
 
-  /* 时间轴：每个朝代一格，宽度随篇数开方。按下拖到另一格，选一段；
-     点已选的单格，取消。 */
   /* ---------- 时间轴 ----------
-     一条年尺是主角，朝代格子贴在它上面，同一把尺。尺上拖一个几十年的窗，
-     列表就是窗里那些年的诗；点朝代格子则是整个朝代。朝代之间的空白
-     （秦汉、南北朝隋、明）库里没有诗，格子点了去维基百科，格子角上的 ↗
-     也是。有诗的地方点了筛，没诗的地方点了读。
-     尺不是均匀的：先秦一千年、唐三百年，按篇数开方分宽度，空白给一小段。
-     格子的像素位置排好之后量回来，年份和像素之间就是分段线性的对应。 */
+     一把匀尺，前1100到1912，一年一样宽。尺上是每十年的篇数，尺下是朝代，
+     各按真实年份贴在自己的位置。尺上按下拖一段，列表就是那些年的诗；
+     只点不拖，给五十年；点朝代，整个朝代。 */
   var EX_SPAN = { xianqin: [-1100, -221], weijin: [220, 420], tang: [618, 907], wudai: [907, 960],
                   song: [960, 1279], yuan: [1279, 1368], qing: [1644, 1912] };
-  var EX_WIKI = {
-    xianqin: ["先秦", "Zhou_dynasty"], weijin: ["魏晋", "Jin_dynasty_(266–420)"], tang: ["唐朝", "Tang_dynasty"],
-    wudai: ["五代十国", "Five_Dynasties_and_Ten_Kingdoms_period"], song: ["宋朝", "Song_dynasty"],
-    yuan: ["元朝", "Yuan_dynasty"], qing: ["清朝", "Qing_dynasty"],
-    qinhan: ["汉朝", "Han_dynasty"], nanbei: ["南北朝", "Northern_and_Southern_dynasties"], ming: ["明朝", "Ming_dynasty"]
-  };
-  var EX_GAP_NAME = { qinhan: { zh: "秦汉", en: "Qin · Han" }, nanbei: { zh: "南北朝 · 隋", en: "Southern & Northern · Sui" }, ming: { zh: "明", en: "Ming" } };
-  var exSegs = [], exWin = 50, exDrag = null;
-  function wikiUrl(key) {
-    var w = EX_WIKI[key]; if (!w) return "";
-    return T.isEn() ? "https://en.wikipedia.org/wiki/" + w[1] : "https://zh.wikipedia.org/wiki/" + encodeURIComponent(w[0]);
-  }
+  var EX_Y0 = -1100, EX_Y1 = 1912, EX_CLICK = 50;
+  var exSegs = [], exDrag = null;
   function exBuildTime() {
-    var box = $("#exTime"); box.innerHTML = '<div class="ex-dyn" id="exDyn"></div>' +
-      '<canvas class="ex-ruler" id="exRuler"></canvas>' +
-      '<div class="ex-win"><span>' + esc(T("窗宽")) + '</span>' +
-        [10, 50, 100].map(function (w) { return '<button class="chip ex-w" data-w="' + w + '">' + w + '</button>'; }).join("") +
-      '</div>';
-    try { exWin = +localStorage.getItem("exWin") || 50; } catch (e) {}
-    var row = $("#exDyn"), peak = Math.max.apply(null, EX.dyn.map(function (d) { return d.c; }));
-    var gapNames = ["qinhan", "nanbei", "ming"], gi = 0, prev = null;
+    var box = $("#exTime"); box.innerHTML = '<canvas class="ex-ruler" id="exRuler"></canvas>' +
+      '<div class="ex-dyn" id="exDyn"></div>';
+    var row = $("#exDyn");
     exSegs = [];
     EX.dyn.forEach(function (d) {
       var sp = EX_SPAN[d.slug]; if (!sp) return;
-      if (prev && sp[0] > prev[1] + 1) {
-        var g = gapNames[gi++] || "gap", seg = el("a", "ex-seg gap");
-        seg.href = wikiUrl(g) || "#"; seg.target = "_blank"; seg.rel = "noopener";
-        seg.style.flexGrow = "0.3";
-        var nm = EX_GAP_NAME[g] || { zh: "", en: "" };
-        seg.innerHTML = '<b><span class="ex-gname">' + esc(T.isEn() ? nm.en : nm.zh) + '</span> ↗</b><i>' + esc(T.year(prev[1]) + " – " + T.year(sp[0])) + '</i>';
-        seg.title = T("库中无此时期作品，点开维基百科");
-        row.appendChild(seg);
-        exSegs.push({ el: seg, y0: prev[1], y1: sp[0], gap: true });
-      }
-      var s = el("div", "ex-seg");
-      s.style.flexGrow = (0.35 + Math.sqrt(d.c / peak)).toFixed(3);
-      s.innerHTML = '<b>' + esc(T.dyn(d.k)) + '</b><i>' + esc(d.span) + '</i>' +
-        '<a class="ex-wiki" href="' + esc(wikiUrl(d.slug)) + '" target="_blank" rel="noopener" title="' +
-          esc(T("维基百科")) + '">↗</a>';
-      s.addEventListener("click", function (e) {
-        if (e.target.closest(".ex-wiki")) return;
+      var s = el("div", "ex-seg", esc(T.dyn(d.k)));
+      s.style.left = exPct(sp[0]) + "%"; s.style.width = (exPct(sp[1]) - exPct(sp[0])) + "%";
+      s.addEventListener("click", function () {
         if (exState.d && exState.d[0] === d.o && exState.d[1] === d.o && !exState.y) exSet({ d: null });
         else exSet({ d: [d.o, d.o], y: null });
       });
       row.appendChild(s);
       exSegs.push({ el: s, y0: sp[0], y1: sp[1], o: d.o });
-      prev = sp;
-    });
-    box.querySelectorAll(".ex-w").forEach(function (b) {
-      b.addEventListener("click", function () {
-        exWin = +b.getAttribute("data-w");
-        try { localStorage.setItem("exWin", exWin); } catch (e) {}
-        if (exState.y) { var mid = (exState.y[0] + exState.y[1]) / 2; exSet({ y: exWinAt(mid) }); }
-        else exPaintTime();
-      });
     });
     var ruler = $("#exRuler");
     ruler.addEventListener("pointerdown", function (e) {
-      exDrag = true; ruler.setPointerCapture(e.pointerId); e.preventDefault();
-      exDragTo(e);
+      exDrag = { a: exYearAt(e.clientX) }; ruler.setPointerCapture(e.pointerId); e.preventDefault();
+      exDrawRuler(exDragWin(e));
     });
-    ruler.addEventListener("pointermove", function (e) { if (exDrag) exDragTo(e); });
+    ruler.addEventListener("pointermove", function (e) { if (exDrag) exDrawRuler(exDragWin(e)); });
     function up(e) {
-      if (!exDrag) return; exDrag = null;
-      var y = exYearAt(e.clientX); if (y == null) return;
-      exSet({ y: exWinAt(y), d: null });
+      if (!exDrag) return;
+      var w = exDragWin(e); exDrag = null;
+      exSet({ y: w, d: null });
     }
     ruler.addEventListener("pointerup", up);
     ruler.addEventListener("pointercancel", function () { exDrag = null; exPaintTime(); });
     window.addEventListener("resize", exPaintTime);
   }
+  // a click is a fifty-year window; a drag is exactly what was dragged
+  function exDragWin(e) {
+    var a = exDrag.a, b = exYearAt(e.clientX);
+    if (Math.abs(b - a) < 10) return exWinAt(a);
+    return [Math.min(a, b), Math.max(a, b)];
+  }
   function exWinAt(mid) {
-    var a = Math.round(mid - exWin / 2), b = a + exWin;
+    var a = Math.round(mid - EX_CLICK / 2), b = a + EX_CLICK;
     return [a, b];
   }
-  function exDragTo(e) {
-    var y = exYearAt(e.clientX); if (y == null) return;
-    exDrawRuler(exWinAt(y));
-  }
-  // measure the boxes, then year <-> x is linear inside each box
-  function exScale() {
-    var box = $("#exRuler").getBoundingClientRect();
-    return exSegs.map(function (s) {
-      var r = s.el.getBoundingClientRect();
-      return { x0: r.left - box.left, x1: r.right - box.left, y0: s.y0, y1: s.y1, gap: s.gap, o: s.o };
-    });
-  }
-  function exXOf(y, sc) {
-    for (var i = 0; i < sc.length; i++) {
-      var s = sc[i];
-      if (y >= s.y0 && y <= s.y1) return s.x0 + (s.x1 - s.x0) * (y - s.y0) / (s.y1 - s.y0);
-    }
-    if (y < sc[0].y0) return sc[0].x0;
-    return sc[sc.length - 1].x1;
-  }
+  function exPct(y) { return (y - EX_Y0) / (EX_Y1 - EX_Y0) * 100; }
+  function exXOf(y, W) { return exPct(Math.max(EX_Y0, Math.min(EX_Y1, y))) / 100 * W; }
   function exYearAt(clientX) {
-    var sc = exScale(), box = $("#exRuler").getBoundingClientRect(), x = clientX - box.left;
-    for (var i = 0; i < sc.length; i++) {
-      var s = sc[i];
-      if (x >= s.x0 && x <= s.x1) return Math.round(s.y0 + (s.y1 - s.y0) * (x - s.x0) / (s.x1 - s.x0));
-    }
-    if (x < sc[0].x0) return sc[0].y0;
-    return sc[sc.length - 1].y1;
+    var box = $("#exRuler").getBoundingClientRect(), x = clientX - box.left;
+    var y = Math.round(EX_Y0 + (EX_Y1 - EX_Y0) * x / box.width);
+    return Math.max(EX_Y0, Math.min(EX_Y1, y));
   }
   function exDrawRuler(win) {
     var cv = $("#exRuler"); if (!cv || !exSegs.length) return;
-    var W = cv.clientWidth, H = 46, dpr = window.devicePixelRatio || 1;
+    var W = cv.clientWidth, H = 50, AX = 36, dpr = window.devicePixelRatio || 1;
     cv.width = W * dpr; cv.height = H * dpr;
     var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
-    var sc = exScale();
     var css = getComputedStyle(document.documentElement);
-    var ink = css.getPropertyValue("--ink-soft").trim() || "#8a8375", red = css.getPropertyValue("--cinnabar").trim() || "#a8322d";
-    var line = css.getPropertyValue("--line").trim() || "#ddd";
+    var ink = css.getPropertyValue("--grey-deep").trim() || "#5a5245", red = css.getPropertyValue("--vermilion").trim() || "#9c2c1c";
+    var line = css.getPropertyValue("--hair").trim() || "#c9bfa8";
     // density per decade, only where the other filters let through
     var bins = {}, peak = 1;
     EX.poems.forEach(function (r) {
@@ -454,37 +394,30 @@
     });
     c.fillStyle = ink; c.globalAlpha = 0.55;
     Object.keys(bins).forEach(function (b) {
-      var x0 = exXOf(+b, sc), x1 = exXOf(+b + 10, sc), h = Math.max(1, 30 * Math.sqrt(bins[b] / peak));
-      c.fillRect(x0, 34 - h, Math.max(1, x1 - x0 - 0.5), h);
+      var x0 = exXOf(+b, W), x1 = exXOf(+b + 10, W), h = Math.max(1, (AX - 4) * Math.sqrt(bins[b] / peak));
+      c.fillRect(x0, AX - h, Math.max(1, x1 - x0 - 0.5), h);
     });
     c.globalAlpha = 1;
-    // gaps hatched faintly, so the eye reads them as "nothing here"
-    sc.forEach(function (s) { if (s.gap) { c.fillStyle = line; c.fillRect(s.x0, 33, s.x1 - s.x0, 1); } });
-    c.fillStyle = line; c.fillRect(0, 34, W, 1);
-    // ticks every century inside the boxes
-    c.fillStyle = ink; c.font = "9px " + (css.getPropertyValue("--serif-en").trim() || "serif"); c.textAlign = "center";
-    sc.forEach(function (s) {
-      if (s.gap) return;
-      var step = (s.y1 - s.y0) > 400 ? 200 : 100;
-      for (var y = Math.ceil(s.y0 / step) * step; y <= s.y1; y += step) {
-        var x = exXOf(y, sc); c.fillRect(x, 34, 1, 4);
-        if ((s.x1 - s.x0) / ((s.y1 - s.y0) / step) > 34) c.fillText(T.year(y), x, 45);
-      }
-    });
+    // the axis: a tick every century, a year every 200 / 500 / 1000 depending on room
+    c.fillStyle = line; c.fillRect(0, AX, W, 1);
+    var px = W / (EX_Y1 - EX_Y0), step = [200, 500, 1000].filter(function (s) { return s * px >= 54; })[0] || 1000;
+    c.fillStyle = ink; c.font = "10px " + (css.getPropertyValue("--ui").trim() || "serif"); c.textAlign = "center";
+    for (var y = Math.ceil(EX_Y0 / 100) * 100; y <= EX_Y1; y += 100) {
+      var x = exXOf(y, W), major = y % step === 0;
+      c.fillRect(Math.round(x), AX, 1, major ? 6 : 3);
+      if (major) { var lab = T.year(y), tw = c.measureText(lab).width / 2; c.fillText(lab, Math.max(tw, Math.min(W - tw, x)), H - 2); }
+    }
     // the window
     if (win) {
-      var a = exXOf(win[0], sc), b = exXOf(win[1], sc);
-      c.fillStyle = red; c.globalAlpha = 0.16; c.fillRect(a, 0, Math.max(2, b - a), 34);
-      c.globalAlpha = 1; c.fillRect(a, 0, 1, 34); c.fillRect(Math.max(a + 1, b - 1), 0, 1, 34);
+      var a = exXOf(win[0], W), b = exXOf(win[1], W);
+      c.fillStyle = red; c.globalAlpha = 0.16; c.fillRect(a, 0, Math.max(2, b - a), AX);
+      c.globalAlpha = 1; c.fillRect(a, 0, 1, AX); c.fillRect(Math.max(a + 1, b - 1), 0, 1, AX);
     }
   }
   function exPaintTime() {
     exSegs.forEach(function (s) {
-      if (s.gap) return;
       s.el.classList.toggle("on", !!exState.d && s.o >= exState.d[0] && s.o <= exState.d[1]);
-    });
-    document.querySelectorAll("#exTime .ex-w").forEach(function (b) {
-      b.classList.toggle("active", +b.getAttribute("data-w") === exWin);
+      s.el.classList.toggle("tight", s.el.clientWidth < s.el.scrollWidth - 2);
     });
     exDrawRuler(exState.y);
   }
@@ -510,7 +443,7 @@
     var row2 = el("div", "ex-more");
     var authors = {}; EX.poems.forEach(function (r) { if (r[2] && r[2] !== "佚名") authors[r[2]] = 1; });
     var wrap = el("span", "ex-poet");
-    wrap.innerHTML = '<input list="exPoets" id="exPoet" placeholder="' + esc(T("诗人…")) + '" autocomplete="off">' +
+    wrap.innerHTML = '<input list="exPoets" id="exPoet" autocomplete="off">' +
       '<datalist id="exPoets">' + Object.keys(authors).sort().map(function (a) {
         return '<option value="' + esc(a) + '">' + (T.isEn() && authorPy[a] ? esc(authorPy[a]) : "") + '</option>';
       }).join("") + '</datalist>';

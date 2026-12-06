@@ -874,26 +874,17 @@ a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
 /* ============ 探索 ============ */
 /* 一条时间轴，一排筛子，左图右列。 */
 .ex-time { max-width: 1100px; margin: 4px auto 14px; user-select: none; -webkit-user-select: none; }
-.ex-dyn { display: flex; gap: 3px; }
+.ex-ruler { display: block; width: 100%; height: 50px; cursor: ew-resize; touch-action: none; }
+.ex-dyn { position: relative; height: 22px; margin-top: 2px; border-top: 1px solid var(--hair); }
 .ex-seg {
-  flex: 1 1 0; min-width: 0; cursor: pointer; padding: 7px 4px 6px; text-align: center; position: relative;
-  border: 1px solid var(--line); background: var(--sheen); transition: background .16s, border-color .16s;
-  text-decoration: none; color: inherit;
+  position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+  font-family: var(--ui); font-size: 11px; letter-spacing: 1px; color: var(--grey-deep); white-space: nowrap;
+  border-left: 1px solid var(--hair); cursor: pointer; transition: color .16s, background .16s;
 }
-.ex-seg b { display: block; font-weight: 400; font-size: 13px; letter-spacing: 2px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ex-seg i { display: block; font-style: normal; font-size: 9.5px; letter-spacing: .5px; color: var(--gold); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ex-seg:hover { border-color: var(--ink-soft); }
-.ex-seg.on { background: color-mix(in srgb, var(--cinnabar) 9%, transparent); border-color: var(--cinnabar-soft); }
-.ex-seg.on b { color: var(--cinnabar); }
-.ex-seg.gap { background: transparent; border-style: dashed; }
-.ex-seg.gap b { color: var(--gold); font-size: 11px; letter-spacing: 1px; }
-.ex-seg.gap:hover b { color: var(--cinnabar); }
-.ex-wiki { position: absolute; right: 4px; top: 2px; font-size: 10px; color: var(--gold); text-decoration: none; padding: 0 3px; }
-.ex-wiki:hover { color: var(--cinnabar); }
-.ex-ruler { display: block; width: 100%; height: 46px; cursor: ew-resize; margin-top: 2px; touch-action: none; }
-.ex-win { display: flex; gap: 6px; align-items: center; justify-content: flex-end; margin-top: 2px; }
-.ex-win span { font-size: 10.5px; letter-spacing: var(--track-label); color: var(--gold); margin-right: 2px; }
-.ex-w { padding: 1px 8px; font-size: 11px; }
+.ex-seg:last-child { border-right: 1px solid var(--hair); }
+.ex-seg.tight { color: transparent; }
+.ex-seg:hover { color: var(--ink); }
+.ex-seg.on { background: color-mix(in srgb, var(--vermilion) 9%, transparent); color: var(--vermilion); }
 .ex-chips { max-width: 1100px; margin: 0 auto 18px; display: flex; flex-direction: column; gap: 8px; }
 .ex-forms, .ex-more { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .ex-poet input {
@@ -921,21 +912,8 @@ a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
   .ex-body { grid-template-columns: 1fr; }
   .ex-map { position: static; }
   #exMapCanvas { height: 300px; min-height: 0; }
-  .ex-seg i { display: none; }
-  .ex-wiki { display: none; }
-  .ex-seg b { font-size: 11.5px; letter-spacing: 0; }
+  .ex-seg { font-size: 10px; letter-spacing: 0; }
 }
-/* 手机上格子只有二三十像素宽，横排放不下「五代」，字竖着写；
-   空白朝代的名字藏起来，只剩 ↗。 */
-@media (max-width: 640px) {
-  .ex-dyn { align-items: stretch; }
-  .ex-seg { padding: 8px 2px; display: flex; align-items: center; justify-content: center; min-height: 58px; }
-  .ex-seg b { writing-mode: vertical-rl; text-orientation: upright; font-size: 12px; letter-spacing: 1px; overflow: visible; white-space: nowrap; }
-  .ex-seg b .ex-gname { display: none; }
-  .ex-seg.gap b { font-size: 12px; letter-spacing: 0; }
-  :root[lang="en"] .ex-seg b { text-orientation: mixed; letter-spacing: .5px; }
-}
-
 /* 诗页里的画：排在正文之下，注释之上 */
 .pd-art { margin: 18px auto 6px; max-width: 560px; }
 .pd-art .daily-art { padding: 0; }
