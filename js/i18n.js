@@ -51,8 +51,7 @@ window.T = (function () {
     "自右向左展卷；点一列读全篇": "Unrolls right to left; click a column to read it whole",
     "共 {n} 篇配了画": "{n} works have a painting",
     "还没有配过画的作品。": "No work has a painting yet.",
-    "搜索": "Search", "标题、作者或一句": "Title, poet, or a line",
-    "文本仅供学习研究之用": "Texts provided for study and research",
+    "搜索": "Search",
 
     /* ---- 通用 ---- */
     "取书中…": "Loading…",

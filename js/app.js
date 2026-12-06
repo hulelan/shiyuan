@@ -160,7 +160,7 @@
 
         host.className = "view";
         host.innerHTML = '<div class="daily">' + frame + (pic ? artFigure(pic) : "") +
-          '<button class="daily-next" id="dailyNext">' + T("下一首") + ' ›</button></div>';
+          '<button class="daily-next" id="dailyNext" aria-label="' + T("下一首") + '">›</button></div>';
 
         $("#dailyNext").addEventListener("click", function () {
           homeHist = homeHist.slice(0, homeAt + 1);
@@ -1022,12 +1022,8 @@
       var k = b.getAttribute("data-view");
       if (TAB_LABEL[k]) b.textContent = T(TAB_LABEL[k]);
     });
-    var box = $("#search");
-    if (box) box.setAttribute("placeholder", T("标题、作者或一句"));
     var sl = $("#searchLabel");
     if (sl) sl.textContent = T("搜索");
-    var foot = $(".site-footer");
-    if (foot) foot.textContent = T("文本仅供学习研究之用");
     var lt = $("#langToggle");
     if (lt) {
       lt.textContent = T.isEn() ? "中文" : "EN";

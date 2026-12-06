@@ -493,10 +493,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 
 }
 
-.site-footer {
-  max-width: 1200px; margin: 0 auto; padding: 16px max(5%, 16px) 40px;
-  color: var(--grey-deep); font-size: 14px; border-top: 1px solid var(--hair);
-}
 }
 
 /* ============ 首页 Home ============ */
@@ -538,11 +534,12 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 .frame.h.prose .attr { text-align: right; }
 
 .daily-next {
-  font-family: var(--ui); font-size: 17px; letter-spacing: var(--track-nav);
-  background: none; border: none; border-bottom: 1px solid var(--vermilion); border-radius: 0;
-  color: var(--ink); padding: 12px 0; cursor: pointer; transition: color .16s;
+  font-family: var(--ui); font-size: 34px; line-height: 1;
+  background: none; border: none; border-radius: 0;
+  color: var(--vermilion); min-width: 44px; min-height: 44px; padding: 0 14px 6px;
+  cursor: pointer; transition: color .16s;
 }
-.daily-next:hover { color: var(--vermilion); }
+.daily-next:hover { color: var(--ink); }
 
 @media (max-width: 900px) {
   .frame.v8 { font-size: 36px; height: calc(40px + (var(--n) + .4) * 1.12em); }
