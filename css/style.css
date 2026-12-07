@@ -230,7 +230,7 @@
    译文与说明上 —— 那里本来就是纯西文，跳也跳不到别处去。 */
 body { line-height: 1.5; }
 .brand { line-height: 1.25; }
-:root[lang="en"] .pd-sec-body,
+:root[lang="en"] .pd-panel,
 :root[lang="en"] .view-intro,
 :root[lang="en"] .caveat,
 :root[lang="en"] .word-row,
@@ -356,11 +356,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 }
 .count { text-align: center; color: var(--ink-soft); font-size: 11.5px; margin-top: 22px; letter-spacing: var(--track-label); }
 
-/* 模型生成的提示：放在最底下，一行小字，不加框不加星，看到就好，不必被看到 */
-.ai-note {
-  margin: 22px 0 0; color: var(--ink-soft); opacity: .6; font-size: 11px;
-  letter-spacing: var(--track-label); text-align: center;
-}
+/* 模型生成的提示：紧跟在译文/赏析下面，一行小字 */
+.ai-note { margin: 0; font-size: 13px; color: var(--grey-deep); }
 
 /* ---------- Theme cloud ---------- */
 .theme-cloud { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 22px; }
@@ -373,6 +370,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 .map-fallback { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--ink-soft); text-align: center; padding: 40px; line-height: 2; }
 
 /* ---------- Detail overlay ---------- */
+/* 一张纸铺在页面上：题目在左，拼音与关闭在右，诗在左栏，注释常开在右栏。 */
 .overlay {
   position: fixed; inset: 0; z-index: 1000;
   background: var(--scrim);
@@ -382,34 +380,36 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 }
 .overlay.hidden { display: none; }
 .poem-detail {
-  background: var(--paper);
-  background-image: linear-gradient(160deg, var(--paper-hi), var(--paper-lo));
-  max-width: 760px; width: 100%;
-  border-radius: 12px;
-  border: 1px solid var(--gold);
+  background: var(--paper); color: var(--ink);
+  max-width: 1120px; width: 100%;
+  border: 1px solid var(--ink);
   box-shadow: 0 20px 60px var(--shadow-deep);
-  padding: 34px 40px 40px;
+  padding: 32px 48px 40px;
   position: relative;
+  display: flex; flex-direction: column; gap: 32px;
   animation: rise .28s ease;
 }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.close-btn {
-  position: absolute; top: 16px; right: 18px;
-  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--sheen); color: var(--ink-soft); font-size: 18px;
-  cursor: pointer; line-height: 1; transition: all .16s;
+.pd-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 16px 32px; border-bottom: 1px solid var(--ink); padding-bottom: 20px;
 }
-.close-btn:hover { background: var(--cinnabar); color: var(--on-accent); border-color: var(--cinnabar); }
-
-.pd-head { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 8px; }
-.pd-head h2 { margin: 0; font-size: 23px; letter-spacing: 3px; color: var(--ink); }
-.pd-meta { margin-top: 7px; font-size: 12px; color: var(--ink-soft); letter-spacing: var(--track-label); }
-.pd-meta .seal {
-  display: inline-block; margin-left: 8px; padding: 1px 8px;
-  background: var(--cinnabar); color: var(--seal-ink); border-radius: 3px;
-  font-size: 12px; letter-spacing: var(--track-nav);
+.pd-title { flex: 1 1 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pd-head h2 { margin: 0; font-size: 40px; font-weight: 600; letter-spacing: .14em; color: var(--ink); text-wrap: balance; }
+.pd-meta { margin: 0; font-family: var(--ui); font-size: 17px; color: var(--grey-deep); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.pd-meta a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--vermilion); }
+.pd-meta a:hover { color: var(--vermilion); }
+.pd-tools { display: flex; gap: 10px; margin-left: auto; }
+.pd-py, .pd-close {
+  font-family: var(--ui); font-size: 15px; background: none; border: 1px solid var(--ink); border-radius: 0;
+  color: var(--ink); min-height: 44px; padding: 10px 14px; cursor: pointer;
+  transition: color .16s, border-color .16s, background .16s;
 }
-.pd-place { font-size: 13px; color: var(--jade); margin-top: 6px; letter-spacing: var(--track-label); }
+.pd-py[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.pd-close { width: 44px; height: 44px; padding: 0; font-size: 20px; line-height: 1; }
+.pd-py:hover, .pd-close:hover { color: var(--vermilion); border-color: var(--vermilion); }
+.pd-body { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; }
+.pd-main { flex: 3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
 
 /* text + pinyin */
 /* 诗文本身回到宋体。界面可以是无衬线，诗行不该是。 */
@@ -421,8 +421,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 .au-name, .author-name, .brand, .nr-t, .wr-line, .cloud-char {
   font-family: var(--serif-poem);
 }
-.pd-poem { text-align: center; padding: 22px 0 6px; }
-.pd-line { margin: 4px 0; }
 /* 注音用 ruby：一个音焊在一个字上，怎么折行都跟着走。
    从前是「一整行拼音」堆在「一整行汉字」上面，两块各自折行 ——
    绝句五七个字对得上，散文一段一百多字就彻底错开了。
@@ -430,11 +428,12 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
    拼音是拉丁字母，得用西文那副排：ruby 长在 .pd-poem 里，而那是宋体；
    不特意夺回来的话，注音会由宋体自带的那副拉丁字母来排。
    声调符号（ǎ ē ǚ）在 latin-ext 一档，css/fonts.css 已经带上了。 */
-.pd-line .zh { font-size: 19px; letter-spacing: 3px; color: var(--ink); line-height: 1.65; }
+.pd-poem { font-size: 34px; letter-spacing: .12em; line-height: 2; color: var(--ink); }
+.pd-poem:not(.prose) .cl { display: inline-block; white-space: nowrap; }
 .pd-poem ruby { ruby-position: over; -webkit-ruby-position: before; }
 .pd-poem rt {
   font-family: var(--serif-en);
-  font-size: 9.5px; font-weight: 400; line-height: 1.35;
+  font-size: 13px; font-weight: 400; line-height: 1.35;
   color: var(--gold); letter-spacing: 0;
   text-align: center; user-select: none;
   /* 左右各留一点：注文比汉字宽时，相邻两个音会挤在一起读成一个词
@@ -443,37 +442,40 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
   padding: 0 .22em;
 }
 /* 显示注音时行距要放开，否则上一行的字会压到下一行的注上 */
-.pd-poem:not(.no-pinyin) .pd-line .zh { line-height: 2.45; }
+.pd-poem:not(.no-pinyin) .pd-line { line-height: 2.5; }
 .pd-poem.no-pinyin rt { display: none; }
 
-/* 文言文散文/语录：左对齐、正常字距、可折行 */
-.pd-poem.prose { text-align: left; padding: 20px 4px 6px; }
-.pd-poem.prose .pd-line { margin: 0 0 14px; }
-.pd-poem.prose .zh { font-size: 15.5px; letter-spacing: .8px; line-height: 2.1; }
-.pd-poem.prose:not(.no-pinyin) .zh { line-height: 2.9; }
+/* 文言文散文/语录：小一号、正常字距、段与段之间留空 */
+.pd-poem.prose { font-size: 20px; letter-spacing: .04em; line-height: 2; }
+.pd-poem.prose .pd-line { margin: 0 0 .8em; }
+.pd-poem.prose:not(.no-pinyin) .pd-line { line-height: 2.8; }
+.pd-poem.prose rt { font-size: 10px; }
 
-.pinyin-toggle {
-  display: block; margin: 4px auto 0; font-family: var(--serif);
-  font-size: 13px; letter-spacing: var(--track-label); color: var(--jade);
-  background: none; border: none; cursor: pointer; text-decoration: underline;
-}
+/* 注的序号：朱色小字，跟右栏的号对应 */
+.gl-n { font-family: var(--ui); font-size: 13px; color: var(--vermilion); letter-spacing: 0; line-height: 0; vertical-align: super; margin-left: 1px; }
+.pd-poem.prose .gl-n { font-size: 11px; }
 
-/* accordion sections */
-.pd-sections { margin-top: 18px; }
-.pd-sec { border-top: 1px solid var(--line); }
-.pd-sec-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 4px; cursor: pointer; user-select: none;
+/* 译文 / English / 赏析：三选一 */
+.pd-read { display: flex; flex-direction: column; gap: 16px; }
+.pd-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--hair); }
+.pd-tabs button {
+  font-family: var(--ui); font-size: 17px; background: none; border: none; border-radius: 0;
+  border-bottom: 3px solid transparent; margin: 0 18px -1px 0; color: var(--grey-deep);
+  padding: 10px 18px 10px 0; min-height: 44px; cursor: pointer; transition: color .16s;
 }
-.pd-sec-head h4 { margin: 0; font-size: 14px; letter-spacing: var(--track-title); color: var(--cinnabar); }
-.pd-sec-head .arrow { color: var(--gold); transition: transform .2s; font-size: 13px; }
-.pd-sec.open .arrow { transform: rotate(90deg); }
-.pd-sec-body { display: none; padding: 0 4px 16px; font-size: 13.5px; line-height: 2; color: var(--ink-soft); letter-spacing: var(--track-label); }
-.pd-sec.open .pd-sec-body { display: block; }
-.pd-sec-body.en { font-family: var(--serif-en); font-style: italic; line-height: 1.9; }
-.notes-list { list-style: none; padding: 0; margin: 0; }
-.notes-list li { margin-bottom: 10px; }
-.notes-list .term { color: var(--cinnabar); font-weight: 700; margin-right: 6px; }
+.pd-tabs button:hover { color: var(--ink); }
+.pd-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--vermilion); }
+.pd-panel { margin: 0; font-size: 18px; line-height: 1.9; color: var(--ink); }
+.pd-panel.en { font-family: var(--serif-en); font-style: italic; }
+.en-by { font-style: normal; font-size: 13px; color: var(--grey-deep); margin-top: 8px; }
+
+/* 注释栏：常开，编号跟正文的上标一致 */
+.pd-notes-col { flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; border-left: 1px solid var(--cinnabar-soft); padding-left: 28px; }
+.pd-h { margin: 0; font-family: var(--ui); font-size: 15px; font-weight: 600; letter-spacing: .3em; color: var(--vermilion); }
+.pd-h.dup { color: var(--gold); margin-top: 14px; }
+.pd-notes { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.7; color: var(--ink); }
+.pd-notes b { font-weight: 600; margin-right: .5em; }
+.pd-notes.loose { list-style: none; padding-left: 0; }
 
 @media (max-width: 640px) {
   /* 两行：站名与 EN、明暗一行；探索与搜索一行 */
@@ -486,8 +488,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
   .searchbox input { flex: 1; width: auto; min-width: 0; height: 40px; }
   .lang-toggle { min-height: 40px; padding: 8px 12px; }
   .theme-toggle { width: 40px; height: 40px; }
-  .poem-detail { padding: 24px 18px 28px; }
-  .pd-line .zh { font-size: 17px; letter-spacing: 2px; }
   .timeline::before { left: 84px; }
   .era-label { width: 70px; font-size: 13px; }
 
@@ -624,8 +624,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 /* ============ 作者专页 ============ */
 .author-link { cursor: pointer; border-bottom: 1px dotted var(--gold); transition: color .15s; }
 .author-link:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
-.pd-author-link { cursor: pointer; border-bottom: 1px dotted var(--gold); transition: color .15s; }
-.pd-author-link:hover { color: var(--cinnabar); }
 
 .back-link {
   font-family: var(--serif); font-size: 14px; letter-spacing: var(--track-nav); color: var(--ink-soft);
@@ -684,10 +682,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
   border: 2px solid var(--paper); box-shadow: 0 1px 4px var(--shadow-deep);
 }
 
-/* 详情浮层补充 */
-.pd-meta .seal.jade { background: var(--jade); }
-.pd-year { margin-top: 4px; }
-.en-by { font-style: normal; font-size: 12px; color: var(--gold); margin-top: 8px; }
 
 /* ============ 配画 ============ */
 /* 首页上画在诗框下面，详情页（.pd-art）也用这一段。 */
@@ -728,14 +722,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 .theme-toggle::before { background: currentColor; }
 .theme-toggle::after { background: var(--toggle-carve); transform: var(--toggle-shift); }
 
-/* ============ 配画投稿 ============ */
-.pd-suggest { text-align: center; margin-top: 18px; padding-top: 14px;
-              border-top: 1px solid var(--line); }
-.pd-suggest a {
-  font-size: 11.5px; letter-spacing: var(--track-nav); color: var(--gold);
-  text-decoration: none; border-bottom: 1px dotted var(--line);
-}
-.pd-suggest a:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
 .suggest-art { text-decoration: none; }
 a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
 
@@ -763,30 +749,38 @@ a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
 
 }
 
-/* ============ 与此篇相近 ============ */
-/* 排在赏析之后、投稿口之前：读完一篇，才谈得上"还有哪些像它"。 */
+/* ============ 脚：相近的篇、配的画 ============ */
+.pd-foot { display: flex; flex-wrap: wrap; gap: 24px 64px; border-top: 1px solid var(--ink); padding-top: 20px; }
+.pd-foot:not(:has(.near-row, figure)) { display: none; }
+.pd-near { flex: 3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .pd-near:empty { display: none; }
-.pd-near { margin-top: 0; }
-.pd-near .near-list { margin-top: 4px; }
-.near-h {
-  margin: 0 0 8px; font-size: 12px; letter-spacing: var(--track-title); color: var(--cinnabar);
-}
-.near-h.dup { color: var(--gold); }
-.near-h + .near-h, .near-list + .near-h { margin-top: 18px; }
-.near-note { margin: -4px 0 8px; font-size: 10.5px; letter-spacing: var(--track-label); color: var(--gold); }
-.near-list { display: flex; flex-direction: column; gap: 1px; }
+.pd-near .pd-h { margin-bottom: 4px; }
 .near-row {
-  display: flex; align-items: baseline; gap: 10px; cursor: pointer;
-  padding: 6px 9px; border-radius: 4px; transition: background .14s;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 18px; color: var(--ink); text-decoration: none;
 }
-.near-row:hover { background: color-mix(in srgb, var(--cinnabar) 6%, transparent); }
-.nr-t { font-size: 13.5px; letter-spacing: 1px; color: var(--ink); }
-.nr-a { font-size: 11px; letter-spacing: var(--track-label); color: var(--ink-soft); }
-.near-row .nr-a { margin-left: auto; }
+.near-row:hover .nr-t { color: var(--vermilion); }
+.nr-t { letter-spacing: .06em; transition: color .14s; }
+.nr-a { font-family: var(--ui); font-size: 15px; color: var(--grey-deep); white-space: nowrap; }
+.pd-art { flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.pd-art .daily-art { width: 100%; align-items: flex-start; }
+.pd-art .daily-art img { max-height: 48vh; }
+.pd-art figcaption { justify-content: flex-start; }
+.pd-ccp { font-size: 18px; color: var(--ink); text-decoration: none; }
+.pd-ccp:hover { color: var(--vermilion); }
 
 @media (max-width: 640px) {
-  .near-row { padding: 7px 4px; }
-  .nr-t { font-size: 13px; }
+  .overlay { padding: 0; }
+  .poem-detail { border: none; padding: 20px 16px 32px; gap: 24px; }
+  .pd-head { align-items: flex-start; }
+  .pd-head h2 { font-size: 28px; }
+  .pd-meta { font-size: 15px; }
+  .pd-poem { font-size: 24px; letter-spacing: .06em; }
+  .pd-poem.prose { font-size: 18px; }
+  .pd-notes-col { border-left: none; padding: 16px 0 0; border-top: 1px solid var(--hair); }
+  .pd-tabs button { font-size: 16px; margin-right: 12px; }
+  .pd-panel { font-size: 17px; }
+  .near-row { font-size: 17px; }
 }
 
 /* ============ 两种读法：卡片 / 长卷 ============ */
@@ -858,14 +852,6 @@ a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
 }
 @keyframes glIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 
-/* 「注　释」那一栏仍是全表；已经落进正文的标一个点 */
-.notes-hint {
-  margin: 0 0 10px; font-size: 11px; letter-spacing: var(--track-label);
-  color: var(--gold);
-}
-.notes-list li.inlined .term::after {
-  content: "·"; color: var(--cinnabar); margin-left: 4px; opacity: .7;
-}
 
 @media (max-width: 640px) {
   .gl-tip { max-width: 240px; font-size: 12px; }
@@ -914,11 +900,6 @@ a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
   #exMapCanvas { height: 300px; min-height: 0; }
   .ex-seg { font-size: 10px; letter-spacing: 0; }
 }
-/* 诗页里的画：排在正文之下，注释之上 */
-.pd-art { margin: 18px auto 6px; max-width: 560px; }
-.pd-art .daily-art { padding: 0; }
-.pd-art .daily-art img { max-height: 62vh; }
-.pd-art figcaption { justify-content: center; }
 
 /* 配图的卡片：图在上，裁成一条 */
 .card.with-img { grid-row: span 2; }

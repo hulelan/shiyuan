@@ -39,28 +39,6 @@
      "你说的是哪首"），画的信息留空等人填。收到之后走 tools/add_art.py 落地。
      issue 正文里那行 id 是关键：它就是 assets/art/index.json 里的 poem 字段。 */
   var REPO = "https://github.com/hulelan/shiyuan";
-  function artIssueUrl(p) {
-    var head = "《" + p.title + "》" + (p.author && p.author !== "佚名" ? " " + p.author : "");
-    var body = [
-      "作品：" + head + "　（" + (p.dynasty || "") + "）",
-      "id：`" + p.id + "`",
-      "链接：" + location.origin + location.pathname + "#/poem/" + p.id,
-      "",
-      "以下请填 —",
-      "",
-      "画名：",
-      "画家：",
-      "画的年代：",
-      "藏处 / 出处：",
-      "图片链接（或直接把图拖进这个 issue）：",
-      "版权状态：公有领域 / 已获授权 / 不确定",
-      "",
-      "为什么是这一幅："
-    ].join("\n");
-    return REPO + "/issues/new?labels=" + encodeURIComponent("配画") +
-      "&title=" + encodeURIComponent("配画：" + head) +
-      "&body=" + encodeURIComponent(body);
-  }
 
   // ---------- 卡片 ----------
   function poemCard(c) {
@@ -602,11 +580,8 @@
      排序用的是几套表的名次融合，展示分是余弦 —— 两者本来就不同调，
      并排放出来只会让人以为第三名比第一名更像。名次本身已经说完了要说的。 */
   function nearRow(card) {
-    var row = el("div", "near-row",
-      '<span class="nr-t">《' + esc(card.title) + '》</span>' +
-      '<span class="nr-a">' + esc(T.dyn(card.dynasty)) + ' · ' + esc(card.author) + '</span>');
-    row.addEventListener("click", function () { go("/poem/" + card.id); });
-    return row;
+    return '<a class="near-row" href="#/poem/' + esc(card.id) + '"><span class="nr-t">' + esc(card.title) +
+      '</span><span class="nr-a">' + esc(authorName(card.author)) + ' · ' + esc(T.dyn(card.dynasty)) + '</span></a>';
   }
   function renderNear(p) {
     var host = $("#pdNear");
@@ -619,26 +594,13 @@
       return Promise.all(all.map(function (pair) {
         return Store.poemById(pair[0])["catch"](function () { return null; });
       })).then(function (poems) {
-        var dn = (rec.d || []).length;
-        var kin = [], dup = [];
-        poems.forEach(function (q, i) {
-          if (!q) return;
-          (i < dn ? dup : kin).push([q, all[i][1]]);
-        });
+        var dn = (rec.d || []).length, kin = [], dup = [];
+        poems.forEach(function (q, i) { if (q) (i < dn ? dup : kin).push(q); });
         if (!kin.length && !dup.length) return;
         var html = "";
-        if (dup.length) {
-          html += '<h4 class="near-h dup">' + T("同篇异录") + '</h4>' +
-            '<p class="near-note">' + T("同一首作品在本库中的另一处著录，题名或归属或有出入。") +
-            '</p><div class="near-list" id="nearDup"></div>';
-        }
-        if (kin.length) html += '<div class="near-list" id="nearKin"></div>';
-        // 跟译文注释一样折起来，读完诗想看再点开
-        host.innerHTML = section(T("与此篇相近"), html);
-        var hd = $(".pd-sec-head", host);
-        if (hd) hd.addEventListener("click", function () { hd.parentNode.classList.toggle("open"); });
-        dup.forEach(function (x) { $("#nearDup", host).appendChild(nearRow(x[0])); });
-        kin.forEach(function (x) { $("#nearKin", host).appendChild(nearRow(x[0])); });
+        if (kin.length) html += '<h3 class="pd-h">' + T("与此篇相近") + '</h3>' + kin.map(nearRow).join("");
+        if (dup.length) html += '<h3 class="pd-h dup">' + T("同篇异录") + '</h3>' + dup.map(nearRow).join("");
+        host.innerHTML = html;
       });
     })["catch"](function () { /* 没有邻居不是错，静默即可 */ });
   }
@@ -705,10 +667,12 @@
     if (!marks.length) return chars(0, line.length);
     var out = "", at = 0;
     marks.forEach(function (m) {
+      // 按出现次序编号，注释栏照这个号排
+      used[m.g.i] = used.n = (used.n || 0) + 1;
       out += chars(at, m.start);
       out += '<span class="gl" tabindex="0" role="button" data-g="' + m.g.i +
              '" aria-label="' + esc(m.g.term + "：" + m.g.explain) + '">' +
-             chars(m.start, m.end) + '</span>';
+             chars(m.start, m.end) + '</span><sup class="gl-n">' + used[m.g.i] + '</sup>';
       at = m.end;
     });
     return out + chars(at, line.length);
@@ -788,16 +752,78 @@
   }
 
   // ---------- 详情浮层 ----------
-  function section(title, bodyHtml, en) {
-    return '<div class="pd-sec"><div class="pd-sec-head"><h4>' + title +
-      '</h4><span class="arrow">▸</span></div><div class="pd-sec-body' +
-      (en ? " en" : "") + '">' + bodyHtml + '</div></div>';
+  /* 读诗的工具都摆在诗旁边：注释一栏常开，译文、英译、赏析三选一。
+     没有的内容就不给按钮，也不留「待补充」。 */
+  function readTabs(p) {
+    var tabs = [];
+    if (p.translation) tabs.push({ k: "yi", label: T("译文"), html: esc(p.translation) });
+    if (p.english) tabs.push({ k: "en", label: "English", en: true,
+      html: esc(p.english).replace(/\n/g, "<br>") +
+        (p.englishBy ? '<div class="en-by">— ' + esc(p.englishBy) + '</div>' : "") });
+    if (p.appreciation) tabs.push({ k: "shang", label: T("赏析"), html: esc(p.appreciation) });
+    return tabs;
+  }
+  function metaLine(p) {
+    var parts = [];
+    parts.push(p.author && p.author !== "佚名"
+      ? '<a href="#/explore?a=' + encodeURIComponent(p.author) + '">' + esc(authorName(p.author)) + '</a>'
+      : '<span>' + esc(authorName(p.author)) + '</span>');
+    parts.push('<span>' + esc(p.yearLabel ? p.yearLabel.replace(" ", " · ") : T.dyn(p.dynasty)) + '</span>');
+    var form = p.form || p.formLabel;
+    if (form) parts.push('<span>' + esc(form) + '</span>');
+    if (p.place && p.place.name) parts.push('<span id="pdPlace">' + esc(p.place.name) +
+      (p.place.modern ? '（' + esc(p.place.modern) + '）' : "") + '</span>');
+    return parts.join("");
+  }
+  // 地点能在探索页上筛的，才做成链接
+  function linkPlace(p) {
+    if (!$("#pdPlace")) return;
+    Store.explore().then(function (ex) {
+      var sp = $("#pdPlace");
+      var i = (ex.places || []).map(function (x) { return x.n; }).indexOf(p.place.name);
+      if (i < 0 || !sp) return;
+      var a = document.createElement("a");
+      a.href = "#/explore?p=" + i;
+      a.textContent = sp.textContent;
+      sp.replaceWith(a);
+    })["catch"](function () {});
+  }
+  function attachTabs(bar) {
+    var btns = [].slice.call(bar.querySelectorAll('[role="tab"]'));
+    function pick(b) {
+      btns.forEach(function (x) {
+        var on = x === b;
+        x.setAttribute("aria-selected", String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+      });
+      b.focus();
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener("click", function () { pick(b); });
+      b.addEventListener("keydown", function (e) {
+        var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: btns.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        pick(btns[(j + btns.length) % btns.length]);
+      });
+    });
+  }
+  function clauses(line) {
+    var out = [], cur = "";
+    for (var i = 0; i < line.length; i++) {
+      cur += line[i];
+      if ("，。、；：？！".indexOf(line[i]) >= 0) { out.push(cur); cur = ""; }
+    }
+    if (cur) out.push(cur);
+    return out;
   }
   function openPoem(id) {
     var ov = $("#overlay"), d = $("#poemDetail");
     ov.classList.remove("hidden");
     document.body.style.overflow = "hidden";
-    d.innerHTML = '<button class="close-btn" id="closeDetail">×</button><p class="loading">取书中…</p>';
+    var closeBtn = '<button class="pd-close" id="closeDetail" aria-label="' + T("关闭") + '">×</button>';
+    d.innerHTML = '<div class="pd-tools">' + closeBtn + '</div><p class="loading">取书中…</p>';
     $("#closeDetail").addEventListener("click", closeDetail);
 
     Promise.all([Store.poemById(id), Store.art()]).then(function (res) {
@@ -807,85 +833,80 @@
       var lines = (p.text || "").split("\n");
       var pys = p.pinyin ? p.pinyin.split("\n") : [];
       var hasPy = pys.length === lines.length;
-      /* 散体默认收起拼音。诗是一行五七个字，注音在上面正好；
-         《前赤壁赋》一段一百三十字，整段注音铺在上面，篇幅翻倍，
-         想读文章的人反而先被挡住。要看的人点一下就有。 */
+      // 散体默认收起拼音：整段注音铺在上面，篇幅翻倍。要看的人点一下就有。
       var prosePoem = p.genre === "文" || p.genre === "赋";
       var glossIdx = buildGlossIndex(p.notes), glossUsed = {};
-      /* 正文得先排 —— annotate 一边排一边把用掉的注记进 glossUsed，
-         下面那一栏要靠它标出"哪几条已经在正文里点得到了"。
-         顺序反了不会报错，只是全都标不上，最难查的那种。 */
+      // 正文先排：annotate 一边排一边给用掉的注编号，注释栏靠这个号排序
       var bodyHtml = lines.map(function (ln, i) {
         var py = hasPy ? (pys[i] || "").split(" ") : null;
         // 拼音的个数得跟字数对上，对不上就整行不注 —— 错位的注音比没有还坏
         if (py && py.length !== ln.length) py = null;
-        return '<div class="pd-line"><span class="zh">' +
-          annotate(ln, py, glossIdx, glossUsed) + '</span></div>';
+        // 诗按标点分成几截，每截不在中间折行：手机上七言折成「四 + 三」而不是随处断
+        var html = "", at = 0;
+        (prosePoem ? [ln] : clauses(ln)).forEach(function (c) {
+          html += '<span class="cl">' + annotate(c, py && py.slice(at, at + c.length), glossIdx, glossUsed) + '</span>';
+          at += c.length;
+        });
+        return '<div class="pd-line"><span class="zh">' + html + '</span></div>';
       }).join("");
-      var todo = '<span style="color:var(--gold)">' + T("— 待补充 —") + '</span>';
 
-      var sec = section(T("译　文"), p.translation ? esc(p.translation) : todo);
-      // 这一栏留着当全表：正文里点得到的，和定不了位的，都在这儿。
-      // 已经落进正文的那些标一个点，省得读者以为漏了。
-      sec += section(T("注　释"), (p.notes && p.notes.length)
-        ? '<p class="notes-hint">' + T("正文里带虚线的字词可以直接点开；下面是全部注释。") + '</p>' +
-          '<ul class="notes-list">' + p.notes.map(function (n, i) {
-            var inline = glossUsed[glossIdx.filter(function (g) {
-              return g.term === String(n.term || "").trim();
-            }).map(function (g) { return g.i; })[0]];
-            return '<li' + (inline ? ' class="inlined"' : "") + '><span class="term">' +
-              esc(n.term) + '</span>' + esc(n.explain) + '</li>';
-          }).join("") + '</ul>' : todo);
-      sec += section(T("赏　析"), p.appreciation ? esc(p.appreciation) : todo);
-      sec += section("English", p.english
-        ? esc(p.english).replace(/\n/g, "<br>") +
-          (p.englishBy ? '<div class="en-by">— ' + esc(p.englishBy) + '</div>' : "")
-        : todo, true);
+      // 注释栏：正文里标了号的按号排；在正文里找不到位置的跟在后面，不编号
+      var numbered = glossIdx.filter(function (g) { return glossUsed[g.i]; })
+        .sort(function (a, b) { return glossUsed[a.i] - glossUsed[b.i]; });
+      var loose = glossIdx.filter(function (g) { return !glossUsed[g.i]; })
+        .sort(function (a, b) { return a.i - b.i; });
+      var noteLi = function (g) { return '<li><b>' + esc(g.term) + '</b>' + esc(g.explain) + '</li>'; };
+      var notesHtml = (numbered.length || loose.length)
+        ? '<aside class="pd-notes-col"><h3 class="pd-h">' + T("注释") + '</h3>' +
+          (numbered.length ? '<ol class="pd-notes">' + numbered.map(noteLi).join("") + '</ol>' : "") +
+          (loose.length ? '<ul class="pd-notes loose">' + loose.map(noteLi).join("") + '</ul>' : "") +
+          '</aside>'
+        : "";
+
+      var tabs = readTabs(p);
+      var cur = (T.isEn() && p.english) ? "en" : (tabs[0] || {}).k;
+      var readHtml = tabs.length
+        ? '<div class="pd-read"><div class="pd-tabs" role="tablist">' +
+          tabs.map(function (t) {
+            return '<button role="tab" id="pdTab-' + t.k + '" aria-controls="pdPanel-' + t.k +
+              '" aria-selected="' + (t.k === cur) + '" tabindex="' + (t.k === cur ? 0 : -1) + '">' +
+              t.label + '</button>';
+          }).join("") + '</div>' +
+          tabs.map(function (t) {
+            return '<div class="pd-panel' + (t.en ? " en" : "") + '" role="tabpanel" id="pdPanel-' + t.k +
+              '" aria-labelledby="pdTab-' + t.k + '"' + (t.k === cur ? "" : " hidden") + '>' + t.html + '</div>';
+          }).join("") + '</div>'
+        : "";
+      var aiHtml = p.enrichedBy
+        ? '<p class="ai-note">' + T("译文、注释、赏析由 {by} 生成，请自行斟酌", { by: esc(p.enrichedBy) }) + '</p>'
+        : "";
 
       d.innerHTML =
-        '<button class="close-btn" id="closeDetail">×</button>' +
-        '<div class="pd-head"><h2>' + esc(p.title) + '</h2>' +
-          '<div class="pd-meta">' +
-            (p.author && p.author !== "佚名"
-              ? '<span class="pd-author-link" id="pdAuthor">' + esc(authorName(p.author)) + '</span>'
-              : esc(authorName(p.author))) +
-            '<span class="seal">' + esc(T.dyn(p.dynasty)) + '</span>' +
-            (p.form ? '<span class="seal jade">' + esc(p.form) + '</span>' : "") +
-          '</div>' +
-          (p.yearLabel ? '<div class="pd-meta pd-year">' + esc(p.yearLabel) + '</div>' : "") +
-          (p.place && p.place.name ? '<div class="pd-place">✎ ' + esc(p.place.name) +
-            (p.place.modern ? '（' + esc(p.place.modern) + '）' : "") + '</div>' : "") +
-        '</div>' +
-        '<div class="pd-poem no-pinyin' + (prosePoem ? " prose" : "") + '" id="pdPoem">' +
-          bodyHtml +
-        '</div>' +
-        (hasPy ? '<button class="pinyin-toggle" id="pyToggle">' + T("显示拼音") + '</button>' : "") +
-        (pic ? '<div class="pd-art">' + artFigure(pic) + '</div>' : "") +
-        '<div class="pd-sections">' + sec + '</div>' +
-        '<div class="pd-near" id="pdNear"></div>' +
-        (p.enrichedBy ? '<div class="ai-note">' +
-          T("译文、注释、赏析由 {by} 生成，请自行斟酌", { by: esc(p.enrichedBy) }) +
-          '</div>' : "") +
-        // 投稿口放在最下面：读完一篇，才谈得上想给它配什么画
-        '<div class="pd-suggest"><a href="' + esc(artIssueUrl(p)) +
-          '" target="_blank" rel="noopener" title="' +
-          T("为这一篇推荐一幅画（会开一个 GitHub issue）") + '">✎ ' +
-          T("推荐一幅画") + '</a></div>';
+        '<header class="pd-head"><div class="pd-title"><h2>' + esc(p.title) + '</h2>' +
+          '<p class="pd-meta">' + metaLine(p) + '</p></div>' +
+          '<div class="pd-tools">' +
+            (hasPy ? '<button class="pd-py" id="pyToggle" aria-pressed="false">' + T("拼音") + '</button>' : "") +
+            closeBtn + '</div></header>' +
+        '<div class="pd-body"><div class="pd-main">' +
+          '<div class="pd-poem no-pinyin' + (prosePoem ? " prose" : "") + '" id="pdPoem">' + bodyHtml + '</div>' +
+          readHtml + aiHtml + '</div>' + notesHtml + '</div>' +
+        '<footer class="pd-foot"><div class="pd-near" id="pdNear"></div>' +
+          (pic ? '<div class="pd-art"><h3 class="pd-h">' + T("配一幅画") + '</h3>' + artFigure(pic) +
+            (pic.ccp ? '<a class="pd-ccp" href="https://classicalchinesepainting.com/?p=' + esc(pic.ccp) + '">' +
+              T("在画匣中展卷") + ' →</a>' : "") + '</div>' : "") +
+        '</footer>';
 
-      d.querySelectorAll(".pd-sec-head").forEach(function (h) {
-        h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
-      });
       $("#closeDetail").addEventListener("click", closeDetail);
-      var a = $("#pdAuthor");
-      if (a) a.addEventListener("click", function () { go("/explore?a=" + encodeURIComponent(p.author)); });
       if (hasPy) $("#pyToggle").addEventListener("click", function () {
         var hidden = $("#pdPoem").classList.toggle("no-pinyin");
-        this.textContent = hidden ? T("显示拼音") : T("隐藏拼音");
+        this.setAttribute("aria-pressed", String(!hidden));
       });
+      if (tabs.length) attachTabs($(".pd-tabs", d));
       if (glossIdx.length) attachGloss(d, glossIdx);
+      linkPlace(p);
       renderNear(p);
     })["catch"](function (e) {
-      d.innerHTML = '<button class="close-btn" id="closeDetail">×</button>' +
+      d.innerHTML = '<div class="pd-tools">' + closeBtn + '</div>' +
         '<p class="loadfail">' + T("没能取到这首作品。") + '<br><small>' + esc(e.message) + '</small></p>';
       $("#closeDetail").addEventListener("click", closeDetail);
     });
