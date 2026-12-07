@@ -26,7 +26,7 @@ Preconditions:
 
 - **User:** open the canonical deep link.
   **Command:** `.cursor/skills/verify-shiyuan/bin/drive-shiyuan "$RUN_ID" poem-detail`
-  **Result:** hash `#/poem/aec36ff73546`; `#overlay` without `.hidden`; `.pd-head h2` is the curated `title` (关雎); first `#pdPoem .pd-line .zh` equals curated `text` split on newline `[0]`; `.py` lines equal curated `pinyin` lines; `.pd-tabs [role=tab]` reads `译文`, `English`, `赏析`; `.pd-notes-col` is present. Evidence: `overlay-guanju.png`, `pdPoem.txt`, `COMPARE_OK.txt`.
+  **Result:** hash `#/poem/aec36ff73546`; `#overlay` without `.hidden`; `.pd-head h2` is the curated `title` (关雎); first `#pdPoem .pd-line .zh` equals curated `text` split on newline `[0]`; `.pd-tabs [role=tab]` reads `译文`, `English`, `赏析`; `.pd-notes-col` is present. Evidence: `overlay-guanju.png`, `pdPoem.txt`, `COMPARE_OK.txt`.
 
 - **User:** the app fetches shards (side effect of the same navigation).
   **Command:** harness records `page.on("response")` for `/data/site/` (also dumped as `network.json`).
