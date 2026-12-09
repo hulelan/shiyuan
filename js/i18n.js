@@ -38,6 +38,9 @@ window.T = (function () {
     "探索": "Explore",
     "配画": "With paintings",
     "配图": "With images",
+    "必背": "Core",
+    "时": "Era", "体": "Form", "课": "School",
+    "小学": "Primary", "初中": "Middle", "高中": "High",
     "清除筛选": "Clear filters",
     "{n} 处": "{n} places",
 

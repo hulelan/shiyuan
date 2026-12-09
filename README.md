@@ -98,6 +98,8 @@ poetry/
 │   ├── enrich_glm.py       调模型生成编辑层，只写 enrich/
 │   ├── backfill_years.py   从 yearLabel 解析数字年份
 │   ├── build_site_data.py  两层语料 → data/site/ 产物
+│   ├── build_curriculum.py 课本表：每篇在几年级、是否必背 → data/site/curriculum.json
+│   ├── curriculum/         教育部背诵篇目、统编教材目录、词牌首句（手工整理）
 │   └── migrate_corpus.py   一次性迁移（已执行完毕，留档）
 ├── CNAME               自定义域名（classicalchinesepoetry.com）
 ├── .nojekyll           告诉 GitHub Pages 按原样托管（不走 Jekyll）
@@ -322,6 +324,7 @@ Windows 的访客一路回退到 Georgia —— 等于两拨人看的是两个�
 |---|---|---|
 | `data/site/near/<桶>.json` | 每篇的近邻（详情页的「与此篇相近」） | `build_relevance.py` |
 | `data/site/bm25/<桶>.json` | 正文倒排 + BM25 权重（检索排序） | `build_relevance.py` |
+| `data/site/curriculum.json` | 探索页「课」那一面：每篇的年级、学期、必背 | `build_curriculum.py` |
 
 ### 向量不上线
 
@@ -542,3 +545,17 @@ git add data/ && git commit -m "更新语料" && git push
   [OpenCC](https://github.com/BYVoid/OpenCC)。
 
 文本仅供学习研究之用。
+
+## 课本顺序
+
+探索页上面那条带子有三面：时（年尺）、体（体裁）、课（课本）。「课」按统编版
+语文教材排：上行三个学段，下行十二个年级，格里的数是本库收了几篇。选了年级，
+列表就按年级、学期排，必背在前，顶上那行说「三年级上」。筛子行里的「必背」
+是教育部课标附录的背诵篇目，和年级无关，可以单独开。
+
+来源都在 `tools/curriculum/`：`moe.json` 是两份课标附录（义务教育 2022 年版
+135 篇、高中 2017 年版 2020 修订 72 篇），`textbooks.json` 是 23 册教材里印出的
+古诗文（2024 修订版已用的按修订版，2027 春才换的下册按 2019 版），`lines.json`
+给只写词牌的篇目补首句。`build_curriculum.py` 按标题＋作者、词牌前缀、首句
+三样对到语料上，对不上的在标准输出里列出来；现在库里只有 124 篇在课本上，
+必背 96 篇，缺的那些要先扩语料再重跑。

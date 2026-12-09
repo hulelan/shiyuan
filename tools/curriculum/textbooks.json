@@ -1,0 +1,3502 @@
+{
+ "source": {
+  "note": "Fetched 2026-12-08. 'primary_pdf' = the textbook itself (text layer read with pypdf; 二下/三下 are scans, OCR'd with macOS Vision). Reproductions are teacher/educational-site tables of contents. pep.com.cn electronic textbooks (jc.pep.com.cn / book.pep.com.cn) are behind a WAF / Flash viewer and could not be read; dzkbw.com was unreachable from this network. 教育部 2024 教材目录 PDF (jw.beijing.gov.cn) lists titles only and was used for the edition statement.",
+  "catalogue": [
+   "https://jw.beijing.gov.cn/xxgk/2024zcwj/2024qtwj/202408/W020240905543232813376.pdf"
+  ],
+  "per_volume": {
+   "一年级上册": {
+    "primary_pdf": "https://r2-ndr.ykt.cbern.com.cn/edu_product/esp/assets/1c73b348-e8b6-47d6-84b0-6dbacbe28268.pkg/义务教育教科书 语文 一年级 上册_1725097498841.pdf (国家中小学智慧教育平台, 2024)",
+    "reproductions": [
+     "https://www.dzskb.com/tbbxxynjywsc.html",
+     "https://m.intowz.com/page/24-09-03/211522.html",
+     "https://www.shimengyuan.com/nianji/2589.html",
+     "https://www.linfenk12.com/6410.html",
+     "https://zy.21cnjy.com/20778819"
+    ]
+   },
+   "一年级下册": {
+    "primary_pdf": "https://static.lejiaoku.com/uploads/resources/1767902581463.pdf",
+    "reproductions": [
+     "https://www.dzskb.com/tbbxxynjywxc.html"
+    ]
+   },
+   "二年级上册": {
+    "primary_pdf": "https://static.lejiaoku.com/uploads/resources/1767901584602.pdf",
+    "reproductions": [
+     "https://www.dzskb.com/tbbxxenjywsc.html",
+     "https://m.intowz.com/page/25-08-02/217350.html",
+     "https://www.163.com/dy/article/K6J41AU20516BILI.html"
+    ]
+   },
+   "二年级下册": {
+    "primary_pdf": "https://static.lejiaoku.com/uploads/resources/1767901680338.pdf (scan, OCR)",
+    "reproductions": [
+     "https://www.sohu.com/a/963807263_122228582"
+    ]
+   },
+   "三年级上册": {
+    "primary_pdf": "https://static.lejiaoku.com/uploads/resources/1767902191946.pdf",
+    "reproductions": [
+     "https://m.intowz.com/page/25-08-02/217350.html",
+     "https://www.163.com/dy/article/K6J41AU20516BILI.html"
+    ]
+   },
+   "三年级下册": {
+    "primary_pdf": "https://static.lejiaoku.com/uploads/resources/1767902236152.pdf (scan, OCR)",
+    "reproductions": [
+     "https://www.sohu.com/a/972285692_122228582"
+    ]
+   },
+   "四年级上册": {
+    "primary_pdf": null,
+    "reproductions": [
+     "https://zy.21cnjy.com/26392975 (2026秋 教学计划, unit lists)",
+     "https://www.sohu.com/a/1084488010_120904083 (美英桥, 2026 五四制 四上 full TOC — same content as 六三制 四上)",
+     "https://news.qq.com/rain/a/20260907A0BG1O00",
+     "https://www.sohu.com/a/1044515160_121124333",
+     "https://m.intowz.com/page/25-08-02/217350.html"
+    ],
+    "日积月累": "https://github.com/ico0018/guwen_leyuan/pull/2 (content/daily-accumulation.json, compiled from the 2026 textbook PDF at p.20190723.xyz, which this network blocks)"
+   },
+   "四年级下册": {
+    "primary_pdf": null,
+    "reproductions": [
+     "https://www.dzskb.com/tbbxxsnjywxc.html",
+     "https://yw.suyang123.com/xiaoxue/sinianji/",
+     "https://www.sohu.com/a/385457403_500680 (必背课文+日积月累)",
+     "https://github.com/ico0018/guwen_leyuan/pull/2"
+    ]
+   },
+   "五年级上册": {
+    "primary_pdf": null,
+    "reproductions": [
+     "https://post.smzdm.com/p/ae6n37g3/",
+     "https://www.sohu.com/a/1049255846_122938216",
+     "https://www.sohu.com/a/1044515160_121124333",
+     "https://m.dzplus.dzng.com/share/general/0/NEWS3664495CQRTRINNEWNUR",
+     "https://m.intowz.com/page/25-08-02/217350.html"
+    ],
+    "日积月累": "https://github.com/ico0018/guwen_leyuan/pull/2"
+   },
+   "五年级下册": {
+    "primary_pdf": "https://static.lejiaoku.com/uploads/resources/1767902455167.pdf",
+    "reproductions": [
+     "https://www.dzskb.com/tbbxxwnjywxc.html",
+     "https://yw.suyang123.com/xiaoxue/wunianji/",
+     "https://www.sohu.com/a/385457403_500680"
+    ]
+   },
+   "六年级上册": {
+    "primary_pdf": null,
+    "reproductions": [
+     "https://www.sohu.com/a/1084141342_120904083 (美英桥, full 2026 TOC)",
+     "https://www.sohu.com/a/1044515160_121124333",
+     "https://www.sohu.com/a/1047043821_121124288",
+     "https://m.intowz.com/page/25-08-02/217350.html"
+    ],
+    "日积月累": "https://github.com/ico0018/guwen_leyuan/pull/2"
+   },
+   "六年级下册": {
+    "primary_pdf": "https://static.lejiaoku.com/uploads/resources/1767902028422.pdf",
+    "reproductions": [
+     "https://www.dzskb.com/tbbxxlnjywxc.html",
+     "https://yw.suyang123.com/xiaoxue/liunianji/",
+     "https://www.sohu.com/a/385457403_500680"
+    ]
+   },
+   "七年级上册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbyw7sc.html",
+     "https://www.renjiaoshe.com/jiaocai/3244.html"
+    ]
+   },
+   "七年级下册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbyw7xc.html",
+     "https://www.renjiaoshe.com/jiaocai/3245.html"
+    ]
+   },
+   "八年级上册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbyw8sc-2024.html",
+     "https://www.renjiaoshe.com/jiaocai/3246.html",
+     "https://m.intowz.com/page/25-07-25/217285.html"
+    ]
+   },
+   "八年级下册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbyw8xc-2024.html",
+     "https://www.sohu.com/a/972343180_121123818",
+     "https://m.sohu.com/a/986260591_121124024"
+    ]
+   },
+   "九年级上册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbyw9sc-2024.html",
+     "https://www.163.com/dy/article/L4HCDVUK0516GMK0.html",
+     "https://sina.cn/news/detail/5326085193467441.html"
+    ]
+   },
+   "九年级下册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbyw9xc.html",
+     "https://yw.suyang123.com/chuzhong/jiunianji/"
+    ]
+   },
+   "必修上册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbgzywbxs.html",
+     "https://blog.sina.com.cn/s/blog_b34017ae0102z3w7.html (2019 first printing)"
+    ]
+   },
+   "必修下册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbgzywbxx.html",
+     "https://blog.sina.com.cn/s/blog_b34017ae0102z3w7.html"
+    ]
+   },
+   "选择性必修上册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbgzywxzxbxs.html",
+     "https://blog.sina.com.cn/s/blog_b34017ae0102z3w7.html"
+    ]
+   },
+   "选择性必修中册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbgzywxzxbxz.html",
+     "https://blog.sina.com.cn/s/blog_b34017ae0102z3w7.html"
+    ]
+   },
+   "选择性必修下册": {
+    "reproductions": [
+     "https://www.dzskb.com/tbbgzywxzxbxx.html",
+     "https://blog.sina.com.cn/s/blog_b34017ae0102z3w7.html"
+    ]
+   }
+  }
+ },
+ "edition": {
+  "summary": "义务教育 statutory textbooks are the 2022-课标 revised 统编版 (approved 2024, rolled out 2024秋 grades 1/7, 2025 grades 2-3/8, 2026 grades 4-6/9). Volumes whose revised edition is in use now (2026-12) are listed per their revised edition; 下册 volumes whose revised edition only enters use in spring 2027 are listed per the 2019 edition still in classrooms. 高中 is the 2019 统编版 (普通高中教科书), as reprinted with later adjustments (e.g. 必修上 插秧歌 replacing 文氏外孙入村收麦).",
+  "per_volume": {
+   "一年级上册": "2024年修订统编版（2024秋起用）",
+   "一年级下册": "2024年修订统编版（2025春起用）",
+   "二年级上册": "2024年修订统编版（2025秋起用）",
+   "二年级下册": "2024年修订统编版（2026春起用）",
+   "三年级上册": "2024年修订统编版（2025秋起用）",
+   "三年级下册": "2024年修订统编版（2026春起用）",
+   "四年级上册": "2024年修订统编版（2026秋起用）",
+   "四年级下册": "2019年统编版（修订版2027春起用，尚未出版）",
+   "五年级上册": "2024年修订统编版（2026秋起用）",
+   "五年级下册": "2019年统编版（修订版2027春起用，尚未出版）",
+   "六年级上册": "2024年修订统编版（2026秋起用）",
+   "六年级下册": "2019年统编版（修订版2027春起用，尚未出版）",
+   "七年级上册": "2024年修订统编版（2024秋起用）",
+   "七年级下册": "2024年修订统编版（2025春起用）",
+   "八年级上册": "2024年修订统编版（2025秋起用）",
+   "八年级下册": "2024年修订统编版（2026春起用）",
+   "九年级上册": "2024年修订统编版（2026秋起用）",
+   "九年级下册": "2019年统编版（修订版2027春起用，尚未出版）",
+   "必修上册": "2019年统编版（现行印次）",
+   "必修下册": "2019年统编版（现行印次）",
+   "选择性必修上册": "2019年统编版（现行印次）",
+   "选择性必修中册": "2019年统编版（现行印次）",
+   "选择性必修下册": "2019年统编版（现行印次）"
+  },
+  "grade_term_mapping": "高中: 必修上册 grade 10 term 上; 必修下册 grade 10 term 下; 选择性必修上册 grade 11 term 上; 选择性必修中册 grade 11 term 下; 选择性必修下册 grade 12 term 上."
+ },
+ "scope": "Included: 古诗、词、曲、文言文 printed in the book as 课文/自读课文, 课外古诗词诵读, 小学 语文园地·日积月累 (poems and 蒙学节选 only; 名言警句/成语/谚语 collections are not pieces and are omitted), 六下 and 高中 古诗词诵读 appendices. Excluded on purpose: modern-author works in classical form (沁园春·雪, 沁园春·长沙, 七律·长征, 毛泽东《卜算子·咏梅》 in 四下园地一), 白话章回小说 excerpts (智取生辰纲, 林教头风雪山神庙, 小圣施威降大圣, 景阳冈 etc.), modern retellings of ancient stories (盘古开天地, 女娲补天, 寓言二则 亡羊补牢/揠苗助长, 曹冲称象 in old 二上), 少年中国说(节选) (近代文, not in any recitation list), and 《红楼梦》/《唐诗三百首》 整本书阅读 entries.",
+ "count": 329,
+ "items": [
+  {
+   "grade": 1,
+   "term": "上",
+   "volume": "一年级上册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "江南",
+   "author": "汉乐府",
+   "note": ""
+  },
+  {
+   "grade": 1,
+   "term": "上",
+   "volume": "一年级上册",
+   "unit": 1,
+   "slot": "日积月累",
+   "title": "咏鹅",
+   "author": "骆宾王",
+   "note": "语文园地一"
+  },
+  {
+   "grade": 1,
+   "term": "上",
+   "volume": "一年级上册",
+   "unit": 2,
+   "slot": "日积月累",
+   "title": "画",
+   "author": "佚名",
+   "note": "语文园地二；教材未署名（旧传王维）"
+  },
+  {
+   "grade": 1,
+   "term": "上",
+   "volume": "一年级上册",
+   "unit": 4,
+   "slot": "日积月累",
+   "title": "悯农",
+   "author": "李绅",
+   "note": "其二（锄禾日当午）；语文园地四"
+  },
+  {
+   "grade": 1,
+   "term": "上",
+   "volume": "一年级上册",
+   "unit": 6,
+   "slot": "日积月累",
+   "title": "古朗月行",
+   "author": "李白",
+   "note": "节选；语文园地六"
+  },
+  {
+   "grade": 1,
+   "term": "上",
+   "volume": "一年级上册",
+   "unit": 8,
+   "slot": "日积月累",
+   "title": "风",
+   "author": "李峤",
+   "note": "语文园地八"
+  },
+  {
+   "grade": 1,
+   "term": "下",
+   "volume": "一年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "静夜思",
+   "author": "李白",
+   "note": ""
+  },
+  {
+   "grade": 1,
+   "term": "下",
+   "volume": "一年级下册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "人之初",
+   "author": "王应麟",
+   "note": "《三字经》节选，识字课"
+  },
+  {
+   "grade": 1,
+   "term": "下",
+   "volume": "一年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "池上",
+   "author": "白居易",
+   "note": "古诗二首"
+  },
+  {
+   "grade": 1,
+   "term": "下",
+   "volume": "一年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "小池",
+   "author": "杨万里",
+   "note": "古诗二首"
+  },
+  {
+   "grade": 1,
+   "term": "下",
+   "volume": "一年级下册",
+   "unit": 1,
+   "slot": "日积月累",
+   "title": "春晓",
+   "author": "孟浩然",
+   "note": "语文园地一"
+  },
+  {
+   "grade": 1,
+   "term": "下",
+   "volume": "一年级下册",
+   "unit": 2,
+   "slot": "日积月累",
+   "title": "寻隐者不遇",
+   "author": "贾岛",
+   "note": "语文园地二"
+  },
+  {
+   "grade": 1,
+   "term": "下",
+   "volume": "一年级下册",
+   "unit": 3,
+   "slot": "日积月累",
+   "title": "赠汪伦",
+   "author": "李白",
+   "note": "语文园地三"
+  },
+  {
+   "grade": 1,
+   "term": "下",
+   "volume": "一年级下册",
+   "unit": 8,
+   "slot": "日积月累",
+   "title": "画鸡",
+   "author": "唐寅",
+   "note": "语文园地八"
+  },
+  {
+   "grade": 2,
+   "term": "上",
+   "volume": "二年级上册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "登鹳雀楼",
+   "author": "王之涣",
+   "note": "古诗二首"
+  },
+  {
+   "grade": 2,
+   "term": "上",
+   "volume": "二年级上册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "望庐山瀑布",
+   "author": "李白",
+   "note": "古诗二首"
+  },
+  {
+   "grade": 2,
+   "term": "上",
+   "volume": "二年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "江雪",
+   "author": "柳宗元",
+   "note": "古诗二首"
+  },
+  {
+   "grade": 2,
+   "term": "上",
+   "volume": "二年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "敕勒歌",
+   "author": "北朝民歌",
+   "note": "古诗二首"
+  },
+  {
+   "grade": 2,
+   "term": "上",
+   "volume": "二年级上册",
+   "unit": 1,
+   "slot": "日积月累",
+   "title": "梅花",
+   "author": "王安石",
+   "note": "语文园地一"
+  },
+  {
+   "grade": 2,
+   "term": "上",
+   "volume": "二年级上册",
+   "unit": 3,
+   "slot": "日积月累",
+   "title": "小儿垂钓",
+   "author": "胡令能",
+   "note": "语文园地三"
+  },
+  {
+   "grade": 2,
+   "term": "上",
+   "volume": "二年级上册",
+   "unit": 7,
+   "slot": "日积月累",
+   "title": "夜宿山寺",
+   "author": "李白",
+   "note": "语文园地七"
+  },
+  {
+   "grade": 2,
+   "term": "下",
+   "volume": "二年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "咏柳",
+   "author": "贺知章",
+   "note": "古诗二首"
+  },
+  {
+   "grade": 2,
+   "term": "下",
+   "volume": "二年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "村居",
+   "author": "高鼎",
+   "note": "古诗二首"
+  },
+  {
+   "grade": 2,
+   "term": "下",
+   "volume": "二年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "绝句",
+   "author": "杜甫",
+   "note": "古诗二首（两个黄鹂鸣翠柳）"
+  },
+  {
+   "grade": 2,
+   "term": "下",
+   "volume": "二年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "晓出净慈寺送林子方",
+   "author": "杨万里",
+   "note": "古诗二首"
+  },
+  {
+   "grade": 2,
+   "term": "下",
+   "volume": "二年级下册",
+   "unit": 1,
+   "slot": "日积月累",
+   "title": "赋得古原草送别",
+   "author": "白居易",
+   "note": "节选；语文园地一"
+  },
+  {
+   "grade": 2,
+   "term": "下",
+   "volume": "二年级下册",
+   "unit": 5,
+   "slot": "日积月累",
+   "title": "弟子规",
+   "author": "李毓秀",
+   "note": "节选；语文园地五"
+  },
+  {
+   "grade": 2,
+   "term": "下",
+   "volume": "二年级下册",
+   "unit": 7,
+   "slot": "日积月累",
+   "title": "悯农",
+   "author": "李绅",
+   "note": "其一（春种一粒粟）；语文园地七"
+  },
+  {
+   "grade": 2,
+   "term": "下",
+   "volume": "二年级下册",
+   "unit": 8,
+   "slot": "日积月累",
+   "title": "江上渔者",
+   "author": "范仲淹",
+   "note": "语文园地八"
+  },
+  {
+   "grade": 3,
+   "term": "上",
+   "volume": "三年级上册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "望洞庭",
+   "author": "刘禹锡",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "上",
+   "volume": "三年级上册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "山行",
+   "author": "杜牧",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "上",
+   "volume": "三年级上册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "夜书所见",
+   "author": "叶绍翁",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "上",
+   "volume": "三年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "鹿柴",
+   "author": "王维",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "上",
+   "volume": "三年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "望天门山",
+   "author": "李白",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "上",
+   "volume": "三年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "饮湖上初晴后雨",
+   "author": "苏轼",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "上",
+   "volume": "三年级上册",
+   "unit": 8,
+   "slot": "课文",
+   "title": "司马光",
+   "author": "《宋史》",
+   "note": "文言文"
+  },
+  {
+   "grade": 3,
+   "term": "上",
+   "volume": "三年级上册",
+   "unit": 1,
+   "slot": "日积月累",
+   "title": "所见",
+   "author": "袁枚",
+   "note": "语文园地一"
+  },
+  {
+   "grade": 3,
+   "term": "上",
+   "volume": "三年级上册",
+   "unit": 6,
+   "slot": "日积月累",
+   "title": "早发白帝城",
+   "author": "李白",
+   "note": "语文园地六"
+  },
+  {
+   "grade": 3,
+   "term": "上",
+   "volume": "三年级上册",
+   "unit": 7,
+   "slot": "日积月累",
+   "title": "采莲曲",
+   "author": "王昌龄",
+   "note": "语文园地七"
+  },
+  {
+   "grade": 3,
+   "term": "下",
+   "volume": "三年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "绝句",
+   "author": "杜甫",
+   "note": "古诗三首（迟日江山丽）"
+  },
+  {
+   "grade": 3,
+   "term": "下",
+   "volume": "三年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "惠崇春江晚景",
+   "author": "苏轼",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "下",
+   "volume": "三年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "三衢道中",
+   "author": "曾几",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "下",
+   "volume": "三年级下册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "守株待兔",
+   "author": "《韩非子》",
+   "note": "文言文"
+  },
+  {
+   "grade": 3,
+   "term": "下",
+   "volume": "三年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "元日",
+   "author": "王安石",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "下",
+   "volume": "三年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "清明",
+   "author": "杜牧",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "下",
+   "volume": "三年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "九月九日忆山东兄弟",
+   "author": "王维",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 3,
+   "term": "下",
+   "volume": "三年级下册",
+   "unit": 1,
+   "slot": "日积月累",
+   "title": "忆江南",
+   "author": "白居易",
+   "note": "语文园地一"
+  },
+  {
+   "grade": 3,
+   "term": "下",
+   "volume": "三年级下册",
+   "unit": 3,
+   "slot": "日积月累",
+   "title": "滁州西涧",
+   "author": "韦应物",
+   "note": "语文园地三"
+  },
+  {
+   "grade": 3,
+   "term": "下",
+   "volume": "三年级下册",
+   "unit": 7,
+   "slot": "日积月累",
+   "title": "大林寺桃花",
+   "author": "白居易",
+   "note": "语文园地七"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "暮江吟",
+   "author": "白居易",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "题西林壁",
+   "author": "苏轼",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "雪梅",
+   "author": "卢钺",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "精卫填海",
+   "author": "《山海经》",
+   "note": "文言文"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "王戎不取道旁李",
+   "author": "《世说新语》",
+   "note": "文言文"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 8,
+   "slot": "课文",
+   "title": "凉州词",
+   "author": "王翰",
+   "note": "古诗三首（葡萄美酒夜光杯）"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 8,
+   "slot": "课文",
+   "title": "出塞",
+   "author": "王昌龄",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 8,
+   "slot": "课文",
+   "title": "夏日绝句",
+   "author": "李清照",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 1,
+   "slot": "日积月累",
+   "title": "赠刘景文",
+   "author": "苏轼",
+   "note": "语文园地一"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 4,
+   "slot": "日积月累",
+   "title": "嫦娥",
+   "author": "李商隐",
+   "note": "语文园地四"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 6,
+   "slot": "日积月累",
+   "title": "黄鹤楼送孟浩然之广陵",
+   "author": "李白",
+   "note": "语文园地六"
+  },
+  {
+   "grade": 4,
+   "term": "上",
+   "volume": "四年级上册",
+   "unit": 8,
+   "slot": "日积月累",
+   "title": "别董大",
+   "author": "高适",
+   "note": "语文园地八"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "四时田园杂兴",
+   "author": "范成大",
+   "note": "其二十五；古诗词三首"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "宿新市徐公店",
+   "author": "杨万里",
+   "note": "古诗词三首"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "清平乐·村居",
+   "author": "辛弃疾",
+   "note": "古诗词三首"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "囊萤夜读",
+   "author": "《晋书》",
+   "note": "文言文二则"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "铁杵成针",
+   "author": "祝穆",
+   "note": "文言文二则；《方舆胜览》"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "芙蓉楼送辛渐",
+   "author": "王昌龄",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "塞下曲",
+   "author": "卢纶",
+   "note": "古诗三首（月黑雁飞高）"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "墨梅",
+   "author": "王冕",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 2,
+   "slot": "日积月累",
+   "title": "江畔独步寻花",
+   "author": "杜甫",
+   "note": "其五（黄师塔前江水东）；语文园地二"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 4,
+   "slot": "日积月累",
+   "title": "蜂",
+   "author": "罗隐",
+   "note": "语文园地四"
+  },
+  {
+   "grade": 4,
+   "term": "下",
+   "volume": "四年级下册",
+   "unit": 6,
+   "slot": "日积月累",
+   "title": "独坐敬亭山",
+   "author": "李白",
+   "note": "语文园地六"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "示儿",
+   "author": "陆游",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "题临安邸",
+   "author": "林升",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "己亥杂诗",
+   "author": "龚自珍",
+   "note": "其一百二十五（九州生气恃风雷）；古诗三首"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "山居秋暝",
+   "author": "王维",
+   "note": "古诗词三首"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "枫桥夜泊",
+   "author": "张继",
+   "note": "古诗词三首"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "早春呈水部张十八员外",
+   "author": "韩愈",
+   "note": "古诗词三首；2026版替换《长相思》"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 8,
+   "slot": "课文",
+   "title": "古人谈读书",
+   "author": "《论语》等",
+   "note": "文言文；含《论语》节选、朱熹语等"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 3,
+   "slot": "日积月累",
+   "title": "乞巧",
+   "author": "林杰",
+   "note": "语文园地三"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 6,
+   "slot": "日积月累",
+   "title": "游子吟",
+   "author": "孟郊",
+   "note": "语文园地六"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 7,
+   "slot": "日积月累",
+   "title": "渔歌子",
+   "author": "张志和",
+   "note": "语文园地七"
+  },
+  {
+   "grade": 5,
+   "term": "上",
+   "volume": "五年级上册",
+   "unit": 8,
+   "slot": "日积月累",
+   "title": "观书有感",
+   "author": "朱熹",
+   "note": "其一；语文园地八"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "四时田园杂兴",
+   "author": "范成大",
+   "note": "其三十一；古诗三首"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "稚子弄冰",
+   "author": "杨万里",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "村晚",
+   "author": "雷震",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "从军行",
+   "author": "王昌龄",
+   "note": "其四（青海长云暗雪山）；古诗三首"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "秋夜将晓出篱门迎凉有感",
+   "author": "陆游",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "闻官军收河南河北",
+   "author": "杜甫",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "自相矛盾",
+   "author": "《韩非子》",
+   "note": "文言文"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 8,
+   "slot": "课文",
+   "title": "杨氏之子",
+   "author": "《世说新语》",
+   "note": "文言文"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 1,
+   "slot": "日积月累",
+   "title": "游子吟",
+   "author": "孟郊",
+   "note": "语文园地一"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 2,
+   "slot": "日积月累",
+   "title": "鸟鸣涧",
+   "author": "王维",
+   "note": "语文园地二"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 4,
+   "slot": "日积月累",
+   "title": "凉州词",
+   "author": "王之涣",
+   "note": "黄河远上白云间；语文园地四"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 4,
+   "slot": "日积月累",
+   "title": "黄鹤楼送孟浩然之广陵",
+   "author": "李白",
+   "note": "语文园地四"
+  },
+  {
+   "grade": 5,
+   "term": "下",
+   "volume": "五年级下册",
+   "unit": 7,
+   "slot": "日积月累",
+   "title": "乡村四月",
+   "author": "翁卷",
+   "note": "语文园地七"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "宿建德江",
+   "author": "孟浩然",
+   "note": "古诗词三首"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "六月二十七日望湖楼醉书",
+   "author": "苏轼",
+   "note": "古诗词三首"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "西江月·夜行黄沙道中",
+   "author": "辛弃疾",
+   "note": "古诗词三首"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "浪淘沙",
+   "author": "刘禹锡",
+   "note": "其一（九曲黄河万里沙）；古诗三首"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "江南春",
+   "author": "杜牧",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "书湖阴先生壁",
+   "author": "王安石",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "两小儿辩日",
+   "author": "《列子》",
+   "note": "文言文二则"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "曹冲称象",
+   "author": "《三国志》",
+   "note": "文言文二则；2026版新增"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 1,
+   "slot": "日积月累",
+   "title": "江畔独步寻花",
+   "author": "杜甫",
+   "note": "其五；语文园地一"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 3,
+   "slot": "日积月累",
+   "title": "观书有感",
+   "author": "朱熹",
+   "note": "其二；语文园地三"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 4,
+   "slot": "日积月累",
+   "title": "送元二使安西",
+   "author": "王维",
+   "note": "语文园地四"
+  },
+  {
+   "grade": 6,
+   "term": "上",
+   "volume": "六年级上册",
+   "unit": 6,
+   "slot": "日积月累",
+   "title": "过故人庄",
+   "author": "孟浩然",
+   "note": "语文园地六"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "寒食",
+   "author": "韩翃",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "迢迢牵牛星",
+   "author": "《古诗十九首》",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "十五夜望月",
+   "author": "王建",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "马诗",
+   "author": "李贺",
+   "note": "其五（大漠沙如雪）；古诗三首"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "石灰吟",
+   "author": "于谦",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "竹石",
+   "author": "郑燮",
+   "note": "古诗三首"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "学弈",
+   "author": "《孟子》",
+   "note": "文言文二则"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "两小儿辩日",
+   "author": "《列子》",
+   "note": "文言文二则"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "采薇",
+   "author": "《诗经·小雅》",
+   "note": "节选"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "送元二使安西",
+   "author": "王维",
+   "note": ""
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "春夜喜雨",
+   "author": "杜甫",
+   "note": ""
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "早春呈水部张十八员外",
+   "author": "韩愈",
+   "note": ""
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "江上渔者",
+   "author": "范仲淹",
+   "note": ""
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "泊船瓜洲",
+   "author": "王安石",
+   "note": ""
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "游园不值",
+   "author": "叶绍翁",
+   "note": ""
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "卜算子·送鲍浩然之浙东",
+   "author": "王观",
+   "note": ""
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "浣溪沙",
+   "author": "苏轼",
+   "note": "游蕲水清泉寺"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "清平乐",
+   "author": "黄庭坚",
+   "note": "春归何处"
+  },
+  {
+   "grade": 6,
+   "term": "下",
+   "volume": "六年级下册",
+   "unit": 1,
+   "slot": "日积月累",
+   "title": "长歌行",
+   "author": "汉乐府",
+   "note": "语文园地一"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "观沧海",
+   "author": "曹操",
+   "note": "古代诗歌四首"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "次北固山下",
+   "author": "王湾",
+   "note": "古代诗歌四首"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "闻王昌龄左迁龙标遥有此寄",
+   "author": "李白",
+   "note": "古代诗歌四首"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "天净沙·秋思",
+   "author": "马致远",
+   "note": "古代诗歌四首"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "咏雪",
+   "author": "刘义庆",
+   "note": "《世说新语》二则"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "陈太丘与友期行",
+   "author": "刘义庆",
+   "note": "《世说新语》二则"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "《论语》十二章",
+   "author": "《论语》",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "峨眉山月歌",
+   "author": "李白",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "江南逢李龟年",
+   "author": "杜甫",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "行军九日思长安故园",
+   "author": "岑参",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "夜上受降城闻笛",
+   "author": "李益",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "诫子书",
+   "author": "诸葛亮",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "狼",
+   "author": "蒲松龄",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "穿井得一人",
+   "author": "《吕氏春秋》",
+   "note": "寓言四则"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "杞人忧天",
+   "author": "《列子》",
+   "note": "寓言四则"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "秋词",
+   "author": "刘禹锡",
+   "note": "其一"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "夜雨寄北",
+   "author": "李商隐",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "十一月四日风雨大作",
+   "author": "陆游",
+   "note": "其二"
+  },
+  {
+   "grade": 7,
+   "term": "上",
+   "volume": "七年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "潼关",
+   "author": "谭嗣同",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "孙权劝学",
+   "author": "《资治通鉴》",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "木兰诗",
+   "author": "北朝民歌",
+   "note": "《乐府诗集》"
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "卖油翁",
+   "author": "欧阳修",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "竹里馆",
+   "author": "王维",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "春夜洛城闻笛",
+   "author": "李白",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "逢入京使",
+   "author": "岑参",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "晚春",
+   "author": "韩愈",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "陋室铭",
+   "author": "刘禹锡",
+   "note": "短文两篇"
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 4,
+   "slot": "课文",
+   "title": "爱莲说",
+   "author": "周敦颐",
+   "note": "短文两篇"
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "登幽州台歌",
+   "author": "陈子昂",
+   "note": "古代诗歌五首"
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "望岳",
+   "author": "杜甫",
+   "note": "古代诗歌五首"
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "登飞来峰",
+   "author": "王安石",
+   "note": "古代诗歌五首"
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "游山西村",
+   "author": "陆游",
+   "note": "古代诗歌五首"
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "己亥杂诗",
+   "author": "龚自珍",
+   "note": "其五；古代诗歌五首"
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "活板",
+   "author": "沈括",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "泊秦淮",
+   "author": "杜牧",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "贾生",
+   "author": "李商隐",
+   "note": ""
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "过松源晨炊漆公店",
+   "author": "杨万里",
+   "note": "其五"
+  },
+  {
+   "grade": 7,
+   "term": "下",
+   "volume": "七年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "约客",
+   "author": "赵师秀",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "三峡",
+   "author": "郦道元",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "答谢中书书",
+   "author": "陶弘景",
+   "note": "短文二篇"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "记承天寺夜游",
+   "author": "苏轼",
+   "note": "短文二篇"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "与朱元思书",
+   "author": "吴均",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "野望",
+   "author": "王绩",
+   "note": "唐诗五首"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "黄鹤楼",
+   "author": "崔颢",
+   "note": "唐诗五首"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "使至塞上",
+   "author": "王维",
+   "note": "唐诗五首"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "渡荆门送别",
+   "author": "李白",
+   "note": "唐诗五首"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "钱塘湖春行",
+   "author": "白居易",
+   "note": "唐诗五首"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "庭中有奇树",
+   "author": "《古诗十九首》",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "龟虽寿",
+   "author": "曹操",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "赠从弟",
+   "author": "刘桢",
+   "note": "其二"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "梁甫行",
+   "author": "曹植",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "得道多助，失道寡助",
+   "author": "《孟子》",
+   "note": "《孟子》三章"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "富贵不能淫",
+   "author": "《孟子》",
+   "note": "《孟子》三章"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "生于忧患，死于安乐",
+   "author": "《孟子》",
+   "note": "《孟子》三章"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "愚公移山",
+   "author": "《列子》",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "自读",
+   "title": "周亚夫军细柳",
+   "author": "司马迁",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "饮酒",
+   "author": "陶渊明",
+   "note": "其五；诗词五首"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "春望",
+   "author": "杜甫",
+   "note": "诗词五首"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "雁门太守行",
+   "author": "李贺",
+   "note": "诗词五首"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "赤壁",
+   "author": "杜牧",
+   "note": "诗词五首"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "渔家傲",
+   "author": "李清照",
+   "note": "天接云涛连晓雾；诗词五首"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "浣溪沙",
+   "author": "晏殊",
+   "note": "一曲新词酒一杯"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "采桑子",
+   "author": "欧阳修",
+   "note": "轻舟短棹西湖好"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "相见欢",
+   "author": "朱敦儒",
+   "note": "金陵城上西楼"
+  },
+  {
+   "grade": 8,
+   "term": "上",
+   "volume": "八年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "如梦令",
+   "author": "李清照",
+   "note": "常记溪亭日暮"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "桃花源记",
+   "author": "陶渊明",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "小石潭记",
+   "author": "柳宗元",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "核舟记",
+   "author": "魏学洢",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "关雎",
+   "author": "《诗经·周南》",
+   "note": "《诗经》二首"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "蒹葭",
+   "author": "《诗经·秦风》",
+   "note": "《诗经》二首"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "式微",
+   "author": "《诗经·邶风》",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "子衿",
+   "author": "《诗经·郑风》",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "送杜少府之任蜀州",
+   "author": "王勃",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "望洞庭湖上张丞相",
+   "author": "孟浩然",
+   "note": "旧题《望洞庭湖赠张丞相》"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "北冥有鱼",
+   "author": "《庄子》",
+   "note": "《庄子》二则"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "庄子与惠子游于濠梁之上",
+   "author": "《庄子》",
+   "note": "《庄子》二则"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "虽有嘉肴",
+   "author": "《礼记》",
+   "note": "《礼记》二则"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "大道之行也",
+   "author": "《礼记》",
+   "note": "《礼记》二则"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "自读",
+   "title": "马说",
+   "author": "韩愈",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "石壕吏",
+   "author": "杜甫",
+   "note": "唐诗三首"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "茅屋为秋风所破歌",
+   "author": "杜甫",
+   "note": "唐诗三首"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "卖炭翁",
+   "author": "白居易",
+   "note": "唐诗三首"
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "题破山寺后禅院",
+   "author": "常建",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "送友人",
+   "author": "李白",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "卜算子·黄州定慧院寓居作",
+   "author": "苏轼",
+   "note": ""
+  },
+  {
+   "grade": 8,
+   "term": "下",
+   "volume": "八年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "卜算子·咏梅",
+   "author": "陆游",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "岳阳楼记",
+   "author": "范仲淹",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "醉翁亭记",
+   "author": "欧阳修",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "湖心亭看雪",
+   "author": "张岱",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "行路难",
+   "author": "李白",
+   "note": "其一；诗词三首"
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "酬乐天扬州初逢席上见赠",
+   "author": "刘禹锡",
+   "note": "诗词三首"
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "水调歌头",
+   "author": "苏轼",
+   "note": "明月几时有；诗词三首"
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "月夜忆舍弟",
+   "author": "杜甫",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "长沙过贾谊宅",
+   "author": "刘长卿",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "左迁至蓝关示侄孙湘",
+   "author": "韩愈",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "商山早行",
+   "author": "温庭筠",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "曹刿论战",
+   "author": "《左传》",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "自读",
+   "title": "邹忌讽齐王纳谏",
+   "author": "《战国策》",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "自读",
+   "title": "陈涉世家",
+   "author": "司马迁",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "出师表",
+   "author": "诸葛亮",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "十五从军征",
+   "author": "汉乐府",
+   "note": "诗词曲五首；《乐府诗集》"
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "白雪歌送武判官归京",
+   "author": "岑参",
+   "note": "诗词曲五首"
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "南乡子·登京口北固亭有怀",
+   "author": "辛弃疾",
+   "note": "诗词曲五首"
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "过零丁洋",
+   "author": "文天祥",
+   "note": "诗词曲五首"
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "山坡羊·潼关怀古",
+   "author": "张养浩",
+   "note": "诗词曲五首"
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "咸阳城东楼",
+   "author": "许浑",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "无题",
+   "author": "李商隐",
+   "note": "相见时难别亦难"
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "浣溪沙",
+   "author": "秦观",
+   "note": "漠漠轻寒上小楼"
+  },
+  {
+   "grade": 9,
+   "term": "上",
+   "volume": "九年级上册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "丑奴儿·书博山道中壁",
+   "author": "辛弃疾",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "鱼我所欲也",
+   "author": "《孟子》",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "唐雎不辱使命",
+   "author": "《战国策》",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "送东阳马生序",
+   "author": "宋濂",
+   "note": "节选"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "渔家傲·秋思",
+   "author": "范仲淹",
+   "note": "词四首"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "江城子·密州出猎",
+   "author": "苏轼",
+   "note": "词四首"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "破阵子·为陈同甫赋壮词以寄之",
+   "author": "辛弃疾",
+   "note": "词四首"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "满江红",
+   "author": "秋瑾",
+   "note": "小住京华；词四首"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "定风波",
+   "author": "苏轼",
+   "note": "莫听穿林打叶声"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "临江仙·夜登小阁，忆洛中旧游",
+   "author": "陈与义",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "太常引·建康中秋夜为吕叔潜赋",
+   "author": "辛弃疾",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 3,
+   "slot": "课外古诗词诵读",
+   "title": "浣溪沙",
+   "author": "纳兰性德",
+   "note": "身向云山那畔行"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "曹刿论战",
+   "author": "《左传》",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "自读",
+   "title": "邹忌讽齐王纳谏",
+   "author": "《战国策》",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "自读",
+   "title": "陈涉世家",
+   "author": "司马迁",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "出师表",
+   "author": "诸葛亮",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "十五从军征",
+   "author": "汉乐府",
+   "note": "诗词曲五首；《乐府诗集》"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "白雪歌送武判官归京",
+   "author": "岑参",
+   "note": "诗词曲五首"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "南乡子·登京口北固亭有怀",
+   "author": "辛弃疾",
+   "note": "诗词曲五首"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "过零丁洋",
+   "author": "文天祥",
+   "note": "诗词曲五首"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "山坡羊·潼关怀古",
+   "author": "张养浩",
+   "note": "诗词曲五首"
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "南安军",
+   "author": "文天祥",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "别云间",
+   "author": "夏完淳",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "山坡羊·骊山怀古",
+   "author": "张养浩",
+   "note": ""
+  },
+  {
+   "grade": 9,
+   "term": "下",
+   "volume": "九年级下册",
+   "unit": 6,
+   "slot": "课外古诗词诵读",
+   "title": "朝天子·咏喇叭",
+   "author": "王磐",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "芣苢",
+   "author": "《诗经·周南》",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "插秧歌",
+   "author": "杨万里",
+   "note": "2019年首印为苏辙《文氏外孙入村收麦》"
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "短歌行",
+   "author": "曹操",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "归园田居",
+   "author": "陶渊明",
+   "note": "其一"
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "梦游天姥吟留别",
+   "author": "李白",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "登高",
+   "author": "杜甫",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "琵琶行",
+   "author": "白居易",
+   "note": "并序"
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "念奴娇·赤壁怀古",
+   "author": "苏轼",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "永遇乐·京口北固亭怀古",
+   "author": "辛弃疾",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "声声慢",
+   "author": "李清照",
+   "note": "寻寻觅觅"
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "劝学",
+   "author": "荀子",
+   "note": "节选"
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 6,
+   "slot": "自读",
+   "title": "师说",
+   "author": "韩愈",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 7,
+   "slot": "课文",
+   "title": "赤壁赋",
+   "author": "苏轼",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": 7,
+   "slot": "自读",
+   "title": "登泰山记",
+   "author": "姚鼐",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "静女",
+   "author": "《诗经·邶风》",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "涉江采芙蓉",
+   "author": "《古诗十九首》",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "虞美人",
+   "author": "李煜",
+   "note": "春花秋月何时了"
+  },
+  {
+   "grade": 10,
+   "term": "上",
+   "volume": "必修上册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "鹊桥仙",
+   "author": "秦观",
+   "note": "纤云弄巧"
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "子路、曾皙、冉有、公西华侍坐",
+   "author": "《论语》",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 1,
+   "slot": "自读",
+   "title": "齐桓晋文之事",
+   "author": "《孟子》",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "庖丁解牛",
+   "author": "《庄子》",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "烛之武退秦师",
+   "author": "《左传》",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 1,
+   "slot": "自读",
+   "title": "鸿门宴",
+   "author": "司马迁",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "窦娥冤",
+   "author": "关汉卿",
+   "note": "节选；元杂剧"
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 5,
+   "slot": "课文",
+   "title": "谏逐客书",
+   "author": "李斯",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 6,
+   "slot": "课文",
+   "title": "促织",
+   "author": "蒲松龄",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 8,
+   "slot": "课文",
+   "title": "谏太宗十思疏",
+   "author": "魏征",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 8,
+   "slot": "自读",
+   "title": "答司马谏议书",
+   "author": "王安石",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 8,
+   "slot": "课文",
+   "title": "阿房宫赋",
+   "author": "杜牧",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": 8,
+   "slot": "自读",
+   "title": "六国论",
+   "author": "苏洵",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "登岳阳楼",
+   "author": "杜甫",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "桂枝香·金陵怀古",
+   "author": "王安石",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "念奴娇·过洞庭",
+   "author": "张孝祥",
+   "note": ""
+  },
+  {
+   "grade": 10,
+   "term": "下",
+   "volume": "必修下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "游园",
+   "author": "汤显祖",
+   "note": "【皂罗袍】；《牡丹亭》"
+  },
+  {
+   "grade": 11,
+   "term": "上",
+   "volume": "选择性必修上册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "《论语》十二章",
+   "author": "《论语》",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "上",
+   "volume": "选择性必修上册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "大学之道",
+   "author": "《礼记》",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "上",
+   "volume": "选择性必修上册",
+   "unit": 2,
+   "slot": "自读",
+   "title": "人皆有不忍人之心",
+   "author": "《孟子》",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "上",
+   "volume": "选择性必修上册",
+   "unit": 2,
+   "slot": "课文",
+   "title": "《老子》四章",
+   "author": "《老子》",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "上",
+   "volume": "选择性必修上册",
+   "unit": 2,
+   "slot": "自读",
+   "title": "五石之瓠",
+   "author": "《庄子》",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "上",
+   "volume": "选择性必修上册",
+   "unit": 2,
+   "slot": "自读",
+   "title": "兼爱",
+   "author": "《墨子》",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "上",
+   "volume": "选择性必修上册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "无衣",
+   "author": "《诗经·秦风》",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "上",
+   "volume": "选择性必修上册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "春江花月夜",
+   "author": "张若虚",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "上",
+   "volume": "选择性必修上册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "将进酒",
+   "author": "李白",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "上",
+   "volume": "选择性必修上册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "江城子·乙卯正月二十日夜记梦",
+   "author": "苏轼",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "下",
+   "volume": "选择性必修中册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "屈原列传",
+   "author": "司马迁",
+   "note": "节选"
+  },
+  {
+   "grade": 11,
+   "term": "下",
+   "volume": "选择性必修中册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "苏武传",
+   "author": "班固",
+   "note": "节选"
+  },
+  {
+   "grade": 11,
+   "term": "下",
+   "volume": "选择性必修中册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "过秦论",
+   "author": "贾谊",
+   "note": "上篇"
+  },
+  {
+   "grade": 11,
+   "term": "下",
+   "volume": "选择性必修中册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "五代史伶官传序",
+   "author": "欧阳修",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "下",
+   "volume": "选择性必修中册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "燕歌行",
+   "author": "高适",
+   "note": "并序"
+  },
+  {
+   "grade": 11,
+   "term": "下",
+   "volume": "选择性必修中册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "李凭箜篌引",
+   "author": "李贺",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "下",
+   "volume": "选择性必修中册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "锦瑟",
+   "author": "李商隐",
+   "note": ""
+  },
+  {
+   "grade": 11,
+   "term": "下",
+   "volume": "选择性必修中册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "书愤",
+   "author": "陆游",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "氓",
+   "author": "《诗经·卫风》",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "离骚",
+   "author": "屈原",
+   "note": "节选"
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 1,
+   "slot": "自读",
+   "title": "孔雀东南飞",
+   "author": "汉乐府",
+   "note": "并序；《玉台新咏》"
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 1,
+   "slot": "课文",
+   "title": "蜀道难",
+   "author": "李白",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 1,
+   "slot": "自读",
+   "title": "蜀相",
+   "author": "杜甫",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 1,
+   "slot": "自读",
+   "title": "望海潮",
+   "author": "柳永",
+   "note": "东南形胜"
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 1,
+   "slot": "自读",
+   "title": "扬州慢",
+   "author": "姜夔",
+   "note": "淮左名都"
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "陈情表",
+   "author": "李密",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "项脊轩志",
+   "author": "归有光",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "兰亭集序",
+   "author": "王羲之",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 3,
+   "slot": "课文",
+   "title": "归去来兮辞",
+   "author": "陶渊明",
+   "note": "并序"
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "种树郭橐驼传",
+   "author": "柳宗元",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": 3,
+   "slot": "自读",
+   "title": "石钟山记",
+   "author": "苏轼",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "拟行路难",
+   "author": "鲍照",
+   "note": "其四"
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "客至",
+   "author": "杜甫",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "登快阁",
+   "author": "黄庭坚",
+   "note": ""
+  },
+  {
+   "grade": 12,
+   "term": "上",
+   "volume": "选择性必修下册",
+   "unit": null,
+   "slot": "古诗词诵读",
+   "title": "临安春雨初霁",
+   "author": "陆游",
+   "note": ""
+  }
+ ]
+}

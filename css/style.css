@@ -278,7 +278,6 @@ body {
 .tabs button.active { border-bottom-color: var(--vermilion); }
 
 .searchbox { display: flex; align-items: center; gap: 8px; }
-.searchbox span { font-family: var(--ui); font-size: 15px; color: var(--grey-deep); }
 .searchbox input {
   font-family: var(--ui); font-size: 15px; width: 220px; height: 44px; box-sizing: border-box;
   padding: 0 12px; background: var(--paper-hi); border: 1px solid var(--ink); border-radius: 0;
@@ -858,7 +857,17 @@ a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
 }
 
 /* ============ 探索 ============ */
-/* 一条时间轴，一排筛子，左图右列。 */
+/* 三个字选一条带子（时、体、课），带子下一排筛子，再下左图右列。 */
+.ex-facets { max-width: 1100px; margin: 0 auto 10px; display: flex; gap: 22px; }
+.ex-facet {
+  font-family: var(--serif); font-size: 17px; letter-spacing: .3em; padding: 2px 0 6px; min-width: 44px; min-height: 44px;
+  background: none; border: 0; border-bottom: 2px solid transparent; color: var(--grey-deep); cursor: pointer;
+  position: relative; transition: color .16s, border-color .16s;
+}
+.ex-facet:hover { color: var(--ink); }
+.ex-facet.on { color: var(--ink); border-bottom-color: var(--ink); }
+/* a dot: this face holds a filter even while closed */
+.ex-facet.has::after { content: ""; position: absolute; top: 4px; right: -4px; width: 5px; height: 5px; border-radius: 50%; background: var(--vermilion); }
 .ex-time { max-width: 1100px; margin: 4px auto 14px; user-select: none; -webkit-user-select: none; }
 .ex-ruler { display: block; width: 100%; height: 50px; cursor: ew-resize; touch-action: none; }
 .ex-dyn { position: relative; height: 22px; margin-top: 2px; border-top: 1px solid var(--hair); }
@@ -872,7 +881,19 @@ a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
 .ex-seg:hover { color: var(--ink); }
 .ex-seg.on { background: color-mix(in srgb, var(--vermilion) 9%, transparent); color: var(--vermilion); }
 .ex-chips { max-width: 1100px; margin: 0 auto 18px; display: flex; flex-direction: column; gap: 8px; }
+.ex-forms { max-width: 1100px; margin: 0 auto 14px; }
 .ex-forms, .ex-more { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ex-forms[hidden], .ex-course[hidden], .ex-time[hidden] { display: none; }
+/* 课：上行三个学段，下行十二个年级，像朝代尺一样贴着排 */
+.ex-course { max-width: 1100px; margin: 4px auto 14px; user-select: none; -webkit-user-select: none; }
+.ex-stages, .ex-grades { display: flex; height: 44px; }
+.ex-grades { height: 36px; border-top: 1px solid var(--hair); }
+.ex-course .ex-seg { position: static; flex: 1 1 0; font-family: var(--serif); font-size: 15px; letter-spacing: .1em; background: none; border-top: 0; border-bottom: 0; border-right: 0; gap: 6px; }
+.ex-course .ex-seg:last-child { border-right: 1px solid var(--hair); }
+.ex-grades .ex-seg { font-size: 14px; }
+.ex-course .ex-seg i { font-style: normal; font-family: var(--ui); font-size: 11px; color: var(--ink-soft); }
+.ex-course .ex-seg.on i { color: var(--vermilion); }
+.ex-tag { color: var(--ink); border-color: var(--ink-soft); }
 .ex-poet input {
   font-family: var(--serif); font-size: 12.5px; letter-spacing: var(--track-label);
   padding: 4px 10px; border: 1px solid var(--line); border-radius: 2px; background: var(--sheen);
@@ -899,6 +920,11 @@ a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
   .ex-map { position: static; }
   #exMapCanvas { height: 300px; min-height: 0; }
   .ex-seg { font-size: 10px; letter-spacing: 0; }
+  .ex-facets { gap: 14px; }
+  .ex-course .ex-seg { font-size: 13px; letter-spacing: 0; gap: 3px; }
+  .ex-grades .ex-seg { font-size: 12px; padding: 0; }
+  .ex-grades .ex-seg i { display: none; }
+  .ex-course .ex-seg i { font-size: 10px; }
 }
 
 /* 配图的卡片：图在上，裁成一条 */

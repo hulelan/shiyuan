@@ -196,11 +196,15 @@
      换筛子只是重画，不再取数。地址里带着筛子（#/explore?d=6-8&f=七绝&a=李白），
      所以一个筛好的列表可以直接分享。 */
   var EX = null, exBuilt = false, exMap = null, exLayer = null, exRows = [], exShown = 0;
-  var exState = { d: null, y: null, f: null, a: null, p: null, art: false };
+  var exState = { d: null, y: null, f: null, a: null, p: null, art: false, k: null, b: false };
   var EX_PAGE = 90;
+  // 上面那条带子一次只开一面：时（年尺）、体（体裁）、课（课本）。
+  var exFacet = "d";
+  var EX_STAGE = ["小学", "初中", "高中"], EX_GRADES = [[1, 6], [7, 9], [10, 12]];
+  function exStageOf(g) { return g <= 6 ? 1 : g <= 9 ? 2 : 3; }
 
   function exParse(q) {
-    var s = { d: null, y: null, f: null, a: null, p: null, art: false };
+    var s = { d: null, y: null, f: null, a: null, p: null, art: false, k: null, b: false };
     (q || "").split("&").forEach(function (kv) {
       var i = kv.indexOf("="); if (i < 0) return;
       var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
@@ -210,6 +214,8 @@
       else if (k === "a") s.a = v;
       else if (k === "p") s.p = +v;
       else if (k === "art") s.art = v === "1";
+      else if (k === "k") { if (/^(s[123]|g\d{1,2})$/.test(v)) s.k = v; }
+      else if (k === "b") s.b = v === "1";
     });
     return s;
   }
@@ -221,6 +227,8 @@
     if (s.a) q.push("a=" + encodeURIComponent(s.a));
     if (s.p != null) q.push("p=" + s.p);
     if (s.art) q.push("art=1");
+    if (s.k) q.push("k=" + s.k);
+    if (s.b) q.push("b=1");
     return q.length ? "?" + q.join("&") : "";
   }
   function exSet(patch) {
@@ -232,13 +240,19 @@
     var d = EX.dyn.filter(function (x) { return x.o === o; })[0];
     return d ? T.dyn(d.k) : "";
   }
-  function exMatch(r, skipPlace) {
+  function exMatch(r, skipPlace, skipTime) {
     var s = exState;
-    if (s.d && (r[3] < s.d[0] || r[3] > s.d[1])) return false;
-    if (s.y && (r[5] == null || r[5] < s.y[0] || r[5] > s.y[1])) return false;
+    if (!skipTime && s.d && (r[3] < s.d[0] || r[3] > s.d[1])) return false;
+    if (!skipTime && s.y && (r[5] == null || r[5] < s.y[0] || r[5] > s.y[1])) return false;
     if (s.f && r[4] !== s.f) return false;
     if (s.a && r[2] !== s.a) return false;
     if (s.art && !EX.art[r[0]]) return false;
+    var c = EX.cur[r[0]];
+    if (s.b && !(c && c.c)) return false;
+    if (s.k) {
+      if (!c) return false;
+      if (s.k[0] === "s" ? c.s !== +s.k[1] : c.g !== +s.k.slice(1)) return false;
+    }
     if (!skipPlace && s.p != null && r[7] !== s.p) return false;
     return true;
   }
@@ -249,21 +263,44 @@
     if (EX && exBuilt) return exPaint();
     if (!exBuilt) loading(host);
     Promise.all([EX ? Promise.resolve(EX) : Store.explore(), Store.art(), Store.authorPy(),
-                 loadLeaflet()["catch"](function () { return null; })])
+                 loadLeaflet()["catch"](function () { return null; }),
+                 Store.curriculum()["catch"](function () { return null; })])
     .then(function (res) {
       if (!ok()) return;
       EX = res[0]; authorPy = res[2] || {};
       EX.art = {}; (res[1] || []).forEach(function (a) { EX.art[a.poem] = a; });
+      EX.cur = exCurIndex(res[4]);
       exBuild(host);
       exPaint();
     })["catch"](function (e) { if (ok()) failed(host, e); });
   }
 
-  /* 骨架搭一次：时间轴、筛子、地图、列表。换语言时拆了重搭。 */
+  /* 课本表：id → { s 学段 1–3, g 年级 1–12（只知学段则 0）, t 学期 1 上 2 下, c 必背, o 册内顺序 } */
+  function exCurIndex(data) {
+    var m = {};
+    if (!data) return m;
+    (data.rows || []).forEach(function (r) { m[r[0]] = { s: exStageOf(r[1]), g: r[1], t: r[2], c: r[3], o: r[4] }; });
+    (data.stage || []).forEach(function (r) { if (!m[r[0]]) m[r[0]] = { s: r[1], g: 0, t: 0, c: 1, o: 999 }; });
+    return m;
+  }
+  function exCurKey(c) { return c ? (c.g || EX_GRADES[c.s - 1][1] + 0.5) * 100 + c.t * 10 - c.c : 1e9; }
+  function exGradeName(g) {
+    if (T.isEn()) return "Grade " + g;
+    return g <= 9 ? "一二三四五六七八九"[g - 1] + "年级" : "高" + "一二三"[g - 10];
+  }
+  function exCourseName(k) {
+    if (!k) return "";
+    return k[0] === "s" ? T(EX_STAGE[+k[1] - 1]) : exGradeName(+k.slice(1));
+  }
+
+  /* 骨架搭一次：带子、筛子、地图、列表。换语言时拆了重搭。 */
   function exBuild(host) {
     if (exMap) { exMap.remove(); exMap = null; exLayer = null; }
     host.innerHTML =
+      '<div class="ex-facets" id="exFacets"></div>' +
       '<div class="ex-time" id="exTime"></div>' +
+      '<div class="ex-forms" id="exForms" hidden></div>' +
+      '<div class="ex-course" id="exCourse" hidden></div>' +
       '<div class="ex-chips" id="exChips"></div>' +
       '<div class="ex-body">' +
         '<div class="ex-map"><div id="exMapCanvas"></div></div>' +
@@ -273,7 +310,10 @@
           '<div id="exMore"></div>' +
         '</div>' +
       '</div>';
+    exBuildFacets();
     exBuildTime();
+    exBuildForms();
+    exBuildCourse();
     exBuildChips();
     if (typeof L !== "undefined") {
       exMap = L.map("exMapCanvas", { scrollWheelZoom: false, zoomControl: true }).setView([33.5, 112.5], 4);
@@ -304,7 +344,7 @@
   var EX_SPAN = { xianqin: [-1100, -221], weijin: [220, 420], tang: [618, 907], wudai: [907, 960],
                   song: [960, 1279], yuan: [1279, 1368], qing: [1644, 1912] };
   var EX_Y0 = -1100, EX_Y1 = 1912, EX_CLICK = 50;
-  var exSegs = [], exDrag = null;
+  var exSegs = [], exDrag = null, exFacetTouched = false;
   function exBuildTime() {
     var box = $("#exTime"); box.innerHTML = '<canvas class="ex-ruler" id="exRuler"></canvas>' +
       '<div class="ex-dyn" id="exDyn"></div>';
@@ -364,10 +404,7 @@
     // density per decade, only where the other filters let through
     var bins = {}, peak = 1;
     EX.poems.forEach(function (r) {
-      if (r[5] == null) return;
-      if (exState.f && r[4] !== exState.f) return;
-      if (exState.a && r[2] !== exState.a) return;
-      if (exState.art && !EX.art[r[0]]) return;
+      if (r[5] == null || !exMatch(r, false, true)) return;
       var b = Math.floor(r[5] / 10) * 10; bins[b] = (bins[b] || 0) + 1; if (bins[b] > peak) peak = bins[b];
     });
     c.fillStyle = ink; c.globalAlpha = 0.55;
@@ -400,25 +437,83 @@
     exDrawRuler(exState.y);
   }
 
-  /* 筛子：体裁一排，诗人一个输入框（带候选），配画一枚，地点选了才出现。 */
-  function exBuildChips() {
-    var box = $("#exChips"); box.innerHTML = "";
+  /* 三个字选带子：时、体、课。只是换一面，不改筛子。 */
+  var EX_FACETS = [["d", "时", "exTime"], ["f", "体", "exForms"], ["k", "课", "exCourse"]];
+  function exBuildFacets() {
+    var box = $("#exFacets"); box.innerHTML = "";
+    EX_FACETS.forEach(function (fc) {
+      var b = el("button", "ex-facet", esc(T(fc[1])));
+      b.setAttribute("data-facet", fc[0]);
+      b.addEventListener("click", function () { exFacet = fc[0]; exPaintFacets(); exPaintChips(); if (fc[0] === "d") exPaintTime(); });
+      box.appendChild(b);
+    });
+  }
+  function exPaintFacets() {
+    EX_FACETS.forEach(function (fc) {
+      $("#" + fc[2]).hidden = exFacet !== fc[0];
+    });
+    document.querySelectorAll("#exFacets .ex-facet").forEach(function (b) {
+      var k = b.getAttribute("data-facet");
+      b.classList.toggle("on", k === exFacet);
+      b.classList.toggle("has", k === "d" ? !!(exState.d || exState.y) : k === "f" ? !!exState.f : !!exState.k);
+    });
+  }
+
+  /* 体：体裁一排，多的在前。 */
+  function exBuildForms() {
+    var box = $("#exForms"); box.innerHTML = "";
     var forms = {}; EX.poems.forEach(function (r) { if (r[4]) forms[r[4]] = (forms[r[4]] || 0) + 1; });
     var fl = Object.keys(forms).sort(function (a, b) { return forms[b] - forms[a]; });
-    var row = el("div", "ex-forms");
     var all = el("button", "chip", esc(T("全部")));
     all.setAttribute("data-f", "");
     all.addEventListener("click", function () { exSet({ f: null }); });
-    row.appendChild(all);
+    box.appendChild(all);
     fl.forEach(function (f) {
       var b = el("button", "chip", esc(f));
       b.setAttribute("data-f", f);
       b.addEventListener("click", function () { exSet({ f: exState.f === f ? null : f }); });
-      row.appendChild(b);
+      box.appendChild(b);
     });
-    box.appendChild(row);
+  }
 
+  /* 课：上面三个学段，下面十二个年级，宽度按年级数分；点学段取整段，点年级取一年。
+     每格里一个数，是本库里收了几篇。 */
+  function exBuildCourse() {
+    var box = $("#exCourse"); box.innerHTML = '<div class="ex-stages"></div><div class="ex-grades"></div>';
+    var n = {}; Object.keys(EX.cur).forEach(function (id) { var c = EX.cur[id]; n["s" + c.s] = (n["s" + c.s] || 0) + 1; if (c.g) n["g" + c.g] = (n["g" + c.g] || 0) + 1; });
+    var st = $(".ex-stages", box), gr = $(".ex-grades", box);
+    EX_STAGE.forEach(function (name, i) {
+      var k = "s" + (i + 1), b = el("button", "ex-seg ex-stage", esc(T(name)) + '<i>' + (n[k] || 0) + '</i>');
+      b.style.flex = (EX_GRADES[i][1] - EX_GRADES[i][0] + 1);
+      b.setAttribute("data-k", k);
+      b.addEventListener("click", function () { exSet({ k: exState.k === k ? null : k }); });
+      st.appendChild(b);
+      for (var g = EX_GRADES[i][0]; g <= EX_GRADES[i][1]; g++) (function (g) {
+        var kg = "g" + g, c = el("button", "ex-seg ex-grade", esc(T.isEn() ? String(g) : g <= 9 ? "一二三四五六七八九"[g - 1] : "高" + "一二三"[g - 10]) + '<i>' + (n[kg] || 0) + '</i>');
+        c.setAttribute("data-k", kg); c.title = exGradeName(g);
+        c.addEventListener("click", function () { exSet({ k: exState.k === kg ? null : kg }); });
+        gr.appendChild(c);
+      })(g);
+    });
+  }
+  function exPaintCourse() {
+    document.querySelectorAll("#exCourse .ex-seg").forEach(function (b) {
+      var k = b.getAttribute("data-k"), on = exState.k === k ||
+        (exState.k && exState.k[0] === "s" && k[0] === "g" && exStageOf(+k.slice(1)) === +exState.k[1]);
+      b.classList.toggle("on", !!on);
+    });
+  }
+
+  /* 筛子行：别的带子上选中的东西各留一枚可摘的标签；诗人一个输入框（带候选），
+     必背一枚，配画一枚，地点选了才出现。 */
+  function exBuildChips() {
+    var box = $("#exChips"); box.innerHTML = "";
     var row2 = el("div", "ex-more");
+    ["d", "f", "k"].forEach(function (k) {
+      var t = el("button", "chip ex-tag"); t.setAttribute("data-tag", k);
+      t.addEventListener("click", function () { exSet(k === "d" ? { d: null, y: null } : k === "f" ? { f: null } : { k: null }); });
+      row2.appendChild(t);
+    });
     var authors = {}; EX.poems.forEach(function (r) { if (r[2] && r[2] !== "佚名") authors[r[2]] = 1; });
     var wrap = el("span", "ex-poet");
     wrap.innerHTML = '<input list="exPoets" id="exPoet" autocomplete="off">' +
@@ -432,6 +527,9 @@
       if (!v) return exSet({ a: null });
       if (authors[v]) exSet({ a: v });
     });
+    var core = el("button", "chip ex-core", esc(T("必背")));
+    core.addEventListener("click", function () { exSet({ b: !exState.b }); });
+    row2.appendChild(core);
     var art = el("button", "chip ex-art", esc(T("配图")));
     art.addEventListener("click", function () { exSet({ art: !exState.art }); });
     row2.appendChild(art);
@@ -444,16 +542,30 @@
     row2.appendChild(clear);
     box.appendChild(row2);
   }
+  function exTimeName() {
+    var s = exState;
+    if (s.y) return T.year(s.y[0]) + "–" + T.year(s.y[1]);
+    if (!s.d) return "";
+    return s.d[0] === s.d[1] ? exDynName(s.d[0]) : exDynName(s.d[0]) + "–" + exDynName(s.d[1]);
+  }
   function exPaintChips() {
-    document.querySelectorAll("#exChips .ex-forms .chip").forEach(function (b) {
+    document.querySelectorAll("#exForms .chip").forEach(function (b) {
       b.classList.toggle("active", (b.getAttribute("data-f") || null) === exState.f);
     });
+    exPaintCourse();
+    // a filter picked on a band that is now closed stays visible here, with its ×
+    var names = { d: exTimeName(), f: exState.f || "", k: exCourseName(exState.k) };
+    document.querySelectorAll("#exChips .ex-tag").forEach(function (t) {
+      var k = t.getAttribute("data-tag"), show = names[k] && exFacet !== k;
+      t.hidden = !show; if (show) t.textContent = names[k] + " ×";
+    });
     var poet = $("#exPoet"); if (poet && document.activeElement !== poet) poet.value = exState.a || "";
+    $("#exChips .ex-core").classList.toggle("active", exState.b);
     $("#exChips .ex-art").classList.toggle("active", exState.art);
     var pl = $("#exChips .ex-place"), p = exState.p != null && EX.places[exState.p];
     pl.hidden = !p;
     if (p) pl.textContent = p.n + " ×";
-    $("#exChips .ex-clear").hidden = !(exState.d || exState.y || exState.f || exState.a || exState.p != null || exState.art);
+    $("#exChips .ex-clear").hidden = !(exState.d || exState.y || exState.f || exState.a || exState.p != null || exState.art || exState.k || exState.b);
   }
 
   /* 地图上的点是除地点外其余筛子筛过的，所以换地点不必先清掉地点。
@@ -492,8 +604,15 @@
   }
 
   function exPaint() {
-    exPaintTime(); exPaintChips(); exPaintMap();
+    if (exState.k && !exFacetTouched) exFacet = "k";
+    exFacetTouched = true;
+    exPaintFacets(); exPaintTime(); exPaintChips(); exPaintMap();
     exRows = EX.poems.filter(function (r) { return exMatch(r); });
+    // 选了课本，列表就按年级、学期排，必背在前；否则仍按年代
+    if (exState.k) exRows = exRows.slice().sort(function (a, b) {
+      var ca = EX.cur[a[0]], cb = EX.cur[b[0]];
+      return exCurKey(ca) - exCurKey(cb) || ca.o - cb.o || a[3] - b[3];
+    });
     var grid = $("#exGrid"); grid.innerHTML = ""; exShown = 0;
     if (!exRows.length) grid.innerHTML = '<p class="empty">' + T("这里还没有作品。") + '</p>';
     exDrawMore();
@@ -502,6 +621,7 @@
   function exCard(r) {
     var card = el("div", "card" + (EX.art[r[0]] ? " with-img" : ""));
     card.setAttribute("data-d", r[3]); if (r[5] != null) card.setAttribute("data-y", r[5]);
+    var c = EX.cur[r[0]]; if (c) { card.setAttribute("data-g", c.g); card.setAttribute("data-t", c.t); card.setAttribute("data-s", c.s); }
     var yr = r[5] != null ? '<span class="yr">' + esc(T.year(r[5])) + '</span>' : "";
     var pic = EX.art[r[0]];
     card.innerHTML =
@@ -532,6 +652,12 @@
       if (r.bottom < top) lo = mid + 1; else { hit = cards[mid]; hi = mid - 1; }
     }
     if (!hit || !hit.getAttribute) { now.textContent = ""; return; }
+    if (exState.k) {                                  // 课本顺序时，顶上说年级学期
+      var g = +hit.getAttribute("data-g"), t = +hit.getAttribute("data-t");
+      now.textContent = g ? exGradeName(g) + (t ? (T.isEn() ? [" · 1st term", " · 2nd term"][t - 1] : "上下"[t - 1]) : "")
+                          : T(EX_STAGE[+hit.getAttribute("data-s") - 1]);
+      return;
+    }
     var o = +hit.getAttribute("data-d"), y = hit.getAttribute("data-y");
     var dec = y != null ? Math.floor(+y / 10) * 10 : null;
     var when = dec == null ? "" : T.isEn() ? (dec >= 0 ? dec + "s" : T.year(dec)) : T.year(dec) + " 年代";
@@ -976,8 +1102,8 @@
       var k = b.getAttribute("data-view");
       if (TAB_LABEL[k]) b.textContent = T(TAB_LABEL[k]);
     });
-    var sl = $("#searchLabel");
-    if (sl) sl.textContent = T("搜索");
+    var sb = $("#search");
+    if (sb) sb.setAttribute("aria-label", T("搜索"));
     var lt = $("#langToggle");
     if (lt) {
       lt.textContent = T.isEn() ? "中文" : "EN";

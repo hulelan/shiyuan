@@ -56,6 +56,8 @@ window.Store = (function () {
     // 首页：[id, 权重] 一览，与作者名的拼音（英文界面用）
     home: function () { return get("home.json"); },
     explore: function () { return get("explore.json"); },
+    // 课本表：每篇在哪一年级、哪一学期，是否必背（tools/build_curriculum.py）
+    curriculum: function () { return get("curriculum.json"); },
     authorPy: function () { return get("agg/author_py.json")["catch"](function () { return {}; }); },
 
     /* 配画清单。刻意不走 data/site/ 的产物：它是手写的，
