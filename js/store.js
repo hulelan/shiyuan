@@ -91,6 +91,11 @@ window.Store = (function () {
       return get("agg/author/" + p2(bucket(name, M.authorBuckets)) + ".json")
         .then(function (m) { return m[name] || []; });
     },
+    authorLife: function (name) {
+      return get("agg/life/" + p2(bucket(name, M.authorBuckets)) + ".json")
+        .then(function (m) { return m[name] || null; })
+        ["catch"](function () { return null; });
+    },
 
     themes: function () { return get("agg/themes.json"); },
     themeCards: function (meta, k) {

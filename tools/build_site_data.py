@@ -18,6 +18,7 @@ build_site_data.py — 把两层语料编译成网页按需抓取的静态文件
     body/<朝代>-<n>.json          全文记录，每片 BODY_CHUNK 条
     agg/authors.json              作者名录
     agg/author/<桶>.json          某作者的全部作品（卡片）
+    agg/life/<桶>.json            作者生卒年与可断代作品（生平尺）
     agg/themes.json  forms.json   主题 / 体裁计数
     agg/theme/<键>-<n>.json       某主题的作品（卡片）
     agg/theme/_tail-<桶>.json     长尾主题合集（按桶分片，见 TAIL_BUCKETS）
@@ -150,6 +151,7 @@ def main():
     # 不是这首诗写于哪一年 —— 所以 yearEstimated 照旧为真，地图的时间滑块
     # 一如既往不收，只有时间轴愿意用它。
     AY = {}
+    LIFE = {}
     ayp = os.path.join(CL.DATA, "curated", "author_years.json")
     if os.path.exists(ayp):
         for dyn, tab in json.load(open(ayp, encoding="utf-8")).items():
@@ -157,6 +159,7 @@ def main():
                 continue
             for name, (b, d) in tab.items():
                 AY[(dyn, name)] = max(b + 15, min(b + 35, d))
+                LIFE[(dyn, name)] = (b, d)
 
     # ---- 合成完整记录，顺带算好体裁与生效年份 ----
     full = {}
@@ -259,6 +262,38 @@ def main():
             ids, key=lambda i: (cards[i]["d"], cards[i].get("y") or 0, cards[i]["t"]))]
     for k, payload in ab.items():
         w("agg/author/%02d.json" % k, payload)
+
+    life_buckets = defaultdict(dict)
+    life_outliers = []
+    for name, ids in au.items():
+        earliest = min(order_of.get(full[i]["dynasty"], 99) for i in ids)
+        dyn = next(full[i]["dynasty"] for i in ids
+                   if order_of.get(full[i]["dynasty"], 99) == earliest)
+        lifespan = LIFE.get((dyn, name))
+        if not lifespan:
+            continue
+        birth, death = lifespan
+        rows = []
+        for pid in ids:
+            r = full[pid]
+            year = r.get("year")
+            if r.get("yearBasis") not in ("poem", "author") or not isinstance(year, int):
+                continue
+            if year < birth or year > death:
+                life_outliers.append((name, pid, r["title"], year, birth, death))
+                continue
+            rows.append([pid, r["title"], year, 1 if r["yearEstimated"] else 0,
+                         first_line(r.get("text"))])
+        rows.sort(key=lambda r: (r[2], r[1], r[0]))
+        if len(rows) >= 10:
+            life_buckets[bucket(name, AUTHOR_BUCKETS)][name] = {
+                "b": birth, "d": death, "rows": rows}
+    for k, payload in life_buckets.items():
+        w("agg/life/%02d.json" % k, payload)
+    print("生平尺：%d 位作者，%d 条生卒范围外记录未入尺" %
+          (sum(len(v) for v in life_buckets.values()), len(life_outliers)))
+    for name, pid, title, year, birth, death in life_outliers:
+        print("  生卒范围外：%s %s %s %d（%d–%d）" % (name, pid, title, year, birth, death))
 
     # ---- 主题 / 体裁 ----
     th = defaultdict(list)

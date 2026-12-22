@@ -904,7 +904,20 @@ a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
 .ex-clear { padding: 4px 9px; }
 .ex-body { display: grid; grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr); gap: 22px; max-width: 1100px; margin: 0 auto; align-items: start; }
 .ex-map { position: sticky; top: 64px; }
+.ex-map[hidden], .ex-life[hidden] { display: none; }
 #exMapCanvas { height: calc(100vh - 90px); min-height: 360px; border: 1px solid var(--line); background: var(--map-bg); }
+.ex-life { position: sticky; top: 64px; min-width: 0; padding: 24px 4px 0; }
+.life-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+.life-name { font-family: var(--serif-poem); font-size: 26px; }
+.life-dates, .life-ends { font-family: var(--ui); font-size: 11px; letter-spacing: var(--track-label); color: var(--ink-soft); }
+.life-current { display: block; padding: 34px 0 18px; color: var(--ink); text-decoration: none; }
+.life-when { font-family: var(--ui); font-size: 12px; letter-spacing: var(--track-label); color: var(--vermilion); }
+.life-current h3 { margin: 10px 0; font-family: var(--serif-poem); font-size: 28px; font-weight: 500; line-height: 1.4; }
+.life-current p { margin: 0; font-family: var(--serif-poem); font-size: 18px; line-height: 1.8; color: var(--ink-soft); }
+.life-current:hover h3 { color: var(--vermilion); }
+.life-ruler { display: block; width: 100%; height: 140px; cursor: ew-resize; touch-action: none; outline: none; }
+.life-ruler:focus-visible { outline: 1px solid var(--vermilion); outline-offset: 4px; }
+.life-ends { display: flex; justify-content: space-between; margin-top: -10px; }
 .map-pin.on { background: var(--ink); }
 .map-pin.many { background: var(--gold); }
 .ex-list { min-width: 0; }
@@ -917,7 +930,10 @@ a.quiet:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
 .card .yr { float: right; color: var(--gold); }
 @media (max-width: 860px) {
   .ex-body { grid-template-columns: 1fr; }
-  .ex-map { position: static; }
+  .ex-map, .ex-life { position: static; }
+  .ex-life { padding: 12px 2px 0; }
+  .life-current { padding: 24px 0 12px; }
+  .life-current h3 { font-size: 26px; }
   #exMapCanvas { height: 300px; min-height: 0; }
   .ex-seg { font-size: 10px; letter-spacing: 0; }
   .ex-facets { gap: 14px; }

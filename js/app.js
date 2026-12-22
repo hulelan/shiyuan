@@ -304,6 +304,7 @@
       '<div class="ex-chips" id="exChips"></div>' +
       '<div class="ex-body">' +
         '<div class="ex-map"><div id="exMapCanvas"></div></div>' +
+        '<div class="ex-life" id="exLife" hidden></div>' +
         '<div class="ex-list">' +
           '<div class="ex-now" id="exNow"></div>' +
           '<div class="grid" id="exGrid"></div>' +
@@ -312,6 +313,7 @@
       '</div>';
     exBuildFacets();
     exBuildTime();
+    window.addEventListener("resize", exDrawLife);
     exBuildForms();
     exBuildCourse();
     exBuildChips();
@@ -603,10 +605,164 @@
     });
   }
 
+  var exLife = null, exLifeAuthor = null, exLifeIndex = 0, exLifeRequest = 0, exLifePoints = [];
+  function exLifeMapSize() {
+    if (exMap) requestAnimationFrame(function () { exMap.invalidateSize(); });
+  }
+  function exPaintLife() {
+    var name = exState.a, host = $("#exLife"), map = $(".ex-map");
+    if (!name) {
+      exLifeRequest++; exLife = null; exLifeAuthor = null; exLifePoints = [];
+      host.hidden = true; map.hidden = false; exLifeMapSize();
+      return;
+    }
+    if (exLifeAuthor === name) { exShowLife(); return; }
+    exLifeAuthor = name; exLife = null; exLifeIndex = 0;
+    host.hidden = true; map.hidden = false;
+    var request = ++exLifeRequest;
+    Store.authorLife(name).then(function (data) {
+      if (request !== exLifeRequest || exLifeAuthor !== name || exState.a !== name) return;
+      exLife = data; exShowLife();
+    });
+  }
+  function exShowLife() {
+    var host = $("#exLife"), map = $(".ex-map");
+    if (!exLife || !exLife.rows || exLife.rows.length < 10) {
+      host.hidden = true; map.hidden = false; exLifeMapSize();
+      return;
+    }
+    map.hidden = true; host.hidden = false;
+    if (host.getAttribute("data-author") !== exLifeAuthor) exBuildLife();
+    exLifeIndex = Math.max(0, Math.min(exLife.rows.length - 1, exLifeIndex));
+    exUpdateLife();
+  }
+  function exBuildLife() {
+    var host = $("#exLife");
+    host.innerHTML =
+      '<div class="life-head"><span class="life-name"></span><span class="life-dates"></span></div>' +
+      '<a class="life-current" href="#"><span class="life-when"></span><h3></h3><p></p></a>' +
+      '<canvas class="life-ruler" tabindex="0" role="slider" aria-orientation="horizontal"></canvas>' +
+      '<div class="life-ends"><span class="life-birth"></span><span class="life-death"></span></div>';
+    host.setAttribute("data-author", exLifeAuthor);
+    var name = authorName(exLifeAuthor), dates = T.year(exLife.b) + "–" + T.year(exLife.d);
+    $(".life-name", host).textContent = name;
+    $(".life-dates", host).textContent = dates;
+    $(".life-birth", host).textContent = T.year(exLife.b);
+    $(".life-death", host).textContent = T.year(exLife.d);
+    var cv = $(".life-ruler", host);
+    cv.setAttribute("aria-label", name + " · " + T("生平"));
+    cv.setAttribute("aria-valuemin", "0");
+    cv.setAttribute("aria-valuemax", String(exLife.rows.length - 1));
+    var drag = null;
+    function point(e) {
+      var r = cv.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    cv.addEventListener("pointerdown", function (e) {
+      var p = point(e), n = exLifeNearest(p.x, p.y);
+      if (!n) return;
+      drag = { x: p.x, y: p.y, moved: false, distance: n.d };
+      cv.setPointerCapture(e.pointerId); exLifeSelect(n.i); e.preventDefault();
+    });
+    cv.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var p = point(e), n = exLifeNearest(p.x, p.y);
+      if (Math.hypot(p.x - drag.x, p.y - drag.y) > 5) drag.moved = true;
+      if (n) exLifeSelect(n.i);
+    });
+    cv.addEventListener("pointerup", function () {
+      if (drag && !drag.moved && drag.distance < 20) go("/poem/" + exLife.rows[exLifeIndex][0]);
+      drag = null;
+    });
+    cv.addEventListener("pointercancel", function () { drag = null; });
+    cv.addEventListener("keydown", function (e) {
+      var next = exLifeIndex;
+      if (e.key === "ArrowLeft" || e.key === "ArrowDown") next--;
+      else if (e.key === "ArrowRight" || e.key === "ArrowUp") next++;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = exLife.rows.length - 1;
+      else if (e.key === "Enter") { e.preventDefault(); go("/poem/" + exLife.rows[exLifeIndex][0]); return; }
+      else return;
+      e.preventDefault(); exLifeSelect(next);
+    });
+  }
+  function exLifeNearest(x, y) {
+    var best = null;
+    exLifePoints.forEach(function (p, i) {
+      var d = Math.hypot(p.x - x, p.y - y);
+      if (!best || d < best.d) best = { i: i, d: d };
+    });
+    return best;
+  }
+  function exLifeSelect(i) {
+    exLifeIndex = Math.max(0, Math.min(exLife.rows.length - 1, i));
+    exUpdateLife();
+  }
+  function exUpdateLife() {
+    var host = $("#exLife"), cv = $(".life-ruler", host), r = exLife.rows[exLifeIndex];
+    if (!r || !cv) return;
+    var age = r[2] - exLife.b, when = T.year(r[2]) + " · " + T("{n} 岁", { n: age });
+    $(".life-when", host).textContent = when;
+    $(".life-current h3", host).textContent = r[1];
+    $(".life-current p", host).textContent = r[4] || "";
+    $(".life-current", host).href = "#/poem/" + r[0];
+    $(".life-current", host).setAttribute("aria-label", T("打开 {title}", { title: r[1] }));
+    cv.setAttribute("aria-valuenow", String(exLifeIndex));
+    cv.setAttribute("aria-valuetext", r[1] + " · " + when);
+    exDrawLife();
+  }
+  function exDrawLife() {
+    var host = $("#exLife"), cv = host && $(".life-ruler", host);
+    if (!cv || host.hidden || !exLife) return;
+    var W = cv.clientWidth, H = cv.clientHeight || 140;
+    if (!W) return;
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = W * dpr; cv.height = H * dpr;
+    var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+    var css = getComputedStyle(document.documentElement);
+    var ink = css.getPropertyValue("--grey-deep").trim() || "#5a5245";
+    var red = css.getPropertyValue("--vermilion").trim() || "#9c2c1c";
+    var hair = css.getPropertyValue("--hair").trim() || "#c9bfa8";
+    var paper = css.getPropertyValue("--paper").trim() || "#f5f1e6";
+    var rows = exLife.rows, pad = 16, axis = H - 24, groups = {}, years = [];
+    rows.forEach(function (r, i) {
+      if (!groups[r[2]]) { groups[r[2]] = []; years.push(r[2]); }
+      groups[r[2]].push(i);
+    });
+    exLifePoints = [];
+    years.forEach(function (year) {
+      var ids = groups[year], gap = Math.min(7, 72 / Math.max(1, ids.length - 1));
+      ids.forEach(function (ix, j) {
+        exLifePoints[ix] = {
+          x: pad + (year - exLife.b) / Math.max(1, exLife.d - exLife.b) * (W - 2 * pad),
+          y: axis - 10 - j * gap,
+          n: ids.length
+        };
+      });
+    });
+    c.strokeStyle = hair; c.lineWidth = 1; c.beginPath();
+    c.moveTo(pad, axis); c.lineTo(W - pad, axis); c.stroke();
+    var selected = exLifePoints[exLifeIndex];
+    if (selected) {
+      c.save(); c.globalAlpha = .35; c.strokeStyle = red; c.beginPath();
+      c.moveTo(selected.x, selected.y); c.lineTo(selected.x, axis); c.stroke(); c.restore();
+    }
+    rows.forEach(function (r, i) {
+      var p = exLifePoints[i], on = i === exLifeIndex;
+      var radius = on ? 4.5 : p.n > 36 ? 1.3 : p.n > 12 ? 1.8 : 2.5;
+      c.beginPath(); c.arc(p.x, p.y, radius, 0, Math.PI * 2);
+      if (r[3]) {
+        c.fillStyle = paper; c.fill(); c.strokeStyle = on ? red : ink; c.lineWidth = on ? 1.6 : 1; c.stroke();
+      } else {
+        c.fillStyle = on ? red : ink; c.fill();
+      }
+    });
+  }
+
   function exPaint() {
     if (exState.k && !exFacetTouched) exFacet = "k";
     exFacetTouched = true;
-    exPaintFacets(); exPaintTime(); exPaintChips(); exPaintMap();
+    exPaintFacets(); exPaintTime(); exPaintChips(); exPaintMap(); exPaintLife();
     exRows = EX.poems.filter(function (r) { return exMatch(r); });
     // 选了课本，列表就按年级、学期排，必背在前；否则仍按年代
     if (exState.k) exRows = exRows.slice().sort(function (a, b) {
@@ -1146,8 +1302,11 @@
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
       paintTheme();
+      exPaintTime(); exDrawLife();
     });
-    if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintTheme);
+    if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+      paintTheme(); exPaintTime(); exDrawLife();
+    });
     paintTheme();
 
     var box = $("#search"), timer = null;
